@@ -681,10 +681,28 @@ var S=null,ME=null,sheetReturnFocus=null;
 var V={tab:'home',cat:'All',q:'',sort:'popular',stockOnly:false,band:'all',sub:null,sheet:null,mode:'delivery',pay:'Cash',ordersTab:'active',shopFocus:null,bizChoice:null,heroi:0};
 function getUid(){var u=null;try{u=localStorage.getItem('koipai.uid')}catch(e){}if(!u){u='cust-'+Math.random().toString(36).slice(2,9);try{localStorage.setItem('koipai.uid',u)}catch(e){}}return u}
 function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function saveView(){
+  try{var v={tab:V.tab,cat:V.cat,q:V.q,sort:V.sort,stockOnly:V.stockOnly,band:V.band,mode:V.mode,pay:V.pay,ordersTab:V.ordersTab,shopFocus:V.shopFocus||null};
+    localStorage.setItem('koipai.view',JSON.stringify(v))}catch(e){}
+}
+function loadView(){
+  try{var raw=localStorage.getItem('koipai.view');if(!raw)return;var o=JSON.parse(raw);
+    if(o.tab)V.tab=o.tab;
+    if(o.cat)V.cat=o.cat;
+    if(typeof o.q==='string')V.q=o.q;
+    if(o.sort)V.sort=o.sort;
+    if(o.band)V.band=o.band;
+    if(typeof o.stockOnly==='boolean')V.stockOnly=o.stockOnly;
+    if(o.mode)V.mode=o.mode;
+    if(o.pay)V.pay=o.pay;
+    if(o.ordersTab)V.ordersTab=o.ordersTab;
+    if(o.shopFocus!==null&&typeof o.shopFocus==='string')V.shopFocus=o.shopFocus;
+  }catch(e){}
+}
 function profile(){return (S.profiles&&S.profiles[ME.uid])||{}}
 function favs(){return (S.favorites&&S.favorites[ME.uid])||[]}
 function vouchersOf(){return (S.vouchers&&S.vouchers[ME.uid])||[]}
-function role(){if(!ME)return 'customer';var d=null;try{d=sessionStorage.getItem('koipai.demoRole')}catch(e){}if(d==='shop'||d==='provider')return d;if(S.shops[ME.uid])return 'shop';if(S.pros[ME.uid])return 'provider';return 'customer'}
+function role(){if(!ME)return 'customer';var d=null;try{d=sessionStorage.getItem('koipai.demoRole')}catch(e){}if(d!=='shop'&&d!=='provider')try{d=localStorage.getItem('koipai.demoRole')}catch(e){}if(d==='shop'||d==='provider')return d;if(S.shops[ME.uid])return 'shop';if(S.pros[ME.uid])return 'provider';return 'customer'}
 function bizShop(){return S.shops[ME.uid]||S.shops.s1}
 function bizPro(){return S.pros[ME.uid]||S.pros.r1}
 function buildItems(sh){var items={};var CROSS=['bulb','wire','switch','tape','screws','sealant','mixer','paint','pan'];
@@ -1067,7 +1085,7 @@ function renderNav(){
 function render(keepScroll){
  var app=$('app');
  app.innerHTML=V.tab==='home'?vHome():V.tab==='shop'?vShop():V.tab==='services'?vSvc():V.tab==='cart'?vCart():V.tab==='orders'?vOrders():V.tab==='biz'?vBiz():vAcct();
- updateChrome();renderNav();renderSheet();
+ updateChrome();renderNav();renderSheet();saveView();
  if(!keepScroll)window.scrollTo(0,0);
 }
 function searchGo(){
@@ -1181,11 +1199,11 @@ function heroGo(i){
  for(var y=0;y<dots.length;y++){dots[y].classList.toggle('on',y===V.heroi);dots[y].setAttribute('aria-pressed',y===V.heroi?'true':'false')}
 }
 function demoRole(r){
- try{sessionStorage.setItem('koipai.demoRole',r)}catch(e){}
+ try{sessionStorage.setItem('koipai.demoRole',r);localStorage.setItem('koipai.demoRole',r)}catch(e){}
  V.sheet=null;V.tab=r==='customer'?'home':'biz';render();toast(r==='shop'?'Shop demo: manage orders and stock':r==='provider'?'Provider demo: manage bookings and services':'Back to customer view');
 }
 function resetDemo(){
- try{localStorage.removeItem(LS);localStorage.removeItem('koipai.uid');localStorage.removeItem('koipai.theme');localStorage.removeItem('koipai.lang');sessionStorage.clear()}catch(e){}
+ try{localStorage.removeItem(LS);localStorage.removeItem('koipai.uid');localStorage.removeItem('koipai.theme');localStorage.removeItem('koipai.lang');localStorage.removeItem('koipai.demoRole');localStorage.removeItem('koipai.view');sessionStorage.clear()}catch(e){}
  location.reload();
 }
 function handleAction(a,el){
@@ -1272,8 +1290,8 @@ function bind(){
 }
 function init(){
  document.documentElement.lang=LANG==='bn'?'bn':'en';
- try{if(!sessionStorage.getItem('koipai.demoRole'))sessionStorage.setItem('koipai.demoRole','customer')}catch(e){}
- applyTheme(THEME);loadState();
+ try{var _dr=sessionStorage.getItem('koipai.demoRole')||localStorage.getItem('koipai.demoRole');if(!_dr){sessionStorage.setItem('koipai.demoRole','customer');localStorage.setItem('koipai.demoRole','customer')}}catch(e){}
+ applyTheme(THEME);loadState();loadView();
  try{if(sessionStorage.getItem('koipai.demoHidden')){var dn=$('demoNote');if(dn)dn.classList.add('hide')}}catch(e){}
  bind();render();
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!document.hidden&&V.tab==='home'&&!V.sheet)heroGo(V.heroi+1)},5200);
