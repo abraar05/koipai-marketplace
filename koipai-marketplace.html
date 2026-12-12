@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -119,9 +119,9 @@ h2.page{font-size:25px;margin:2px 0 14px;letter-spacing:-.8px}
 .sec{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:26px 0 12px}
 .sec h2{font-size:20px;letter-spacing:-.5px}
 .sec .sub{font-size:12px;color:var(--mute);margin-top:2px}
-.hero{position:relative;height:238px;border-radius:22px;overflow:hidden;box-shadow:var(--sh2);background:#13283f}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;background-size:cover;background-position:center}
-.slide.on{opacity:1;pointer-events:auto}
+.hero{position:relative;height:238px;border-radius:22px;overflow:hidden;box-shadow:var(--sh2);background:#13283f;touch-action:pan-y}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s;pointer-events:none;background-size:cover;background-position:center}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s ease}
 .slide:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,rgba(6,20,36,.88),rgba(6,20,36,.55) 46%,rgba(6,20,36,.08))}
 .slide .inner{position:relative;z-index:2;height:100%;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:11px;color:#fff}
 .slide .kick{font:800 10.5px Archivo;letter-spacing:1.6px;text-transform:uppercase;color:#ffbe86}
@@ -163,7 +163,7 @@ h2.page{font-size:25px;margin:2px 0 14px;letter-spacing:-.8px}
 .pcard{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .pcard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .pcard .imwrap{position:relative;height:148px;background:var(--surf2);overflow:hidden}
-.pcard .imwrap>button:not(.fav){display:block;width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+.pcard .imwrap>button:not(.fav):not(.cmp){display:block;width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
 .pcard .imwrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .pcard:hover .imwrap img{transform:scale(1.045)}
 .pcard .off{position:absolute;top:8px;left:8px;background:#e2453d;color:#fff;font:800 10.5px Archivo;padding:2px 7px;border-radius:7px;pointer-events:none}
@@ -193,8 +193,9 @@ h2.page{font-size:25px;margin:2px 0 14px;letter-spacing:-.8px}
 .cta .avs{display:flex;align-items:center}
 .cta .avs img{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.85);object-fit:cover;margin-left:-8px}
 .cta .avs img:first-child{margin-left:0}
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
-.trust div{background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.trust div{background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start;min-width:0}
+.trust div>div{min-width:0}
 .trust i{font-style:normal;font-size:18px;line-height:1.2}
 .trust b{display:block;font-size:12px}
 .trust span{display:block;font-size:10.5px;color:var(--mute);margin-top:1px}
@@ -374,6 +375,43 @@ h2.page{font-size:25px;margin:2px 0 14px;letter-spacing:-.8px}
 .days button b{display:block;font-size:13px;color:var(--ink)}
 .days button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand)}
 .days button.on b{color:var(--brand)}
+.ptag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font:800 8.5px Archivo;letter-spacing:.4px;text-transform:none;vertical-align:middle}
+.pcard .cmp{position:absolute;right:7px;bottom:7px;width:31px;height:31px;display:grid;place-items:center;padding:0;border-radius:9px;background:rgba(255,255,255,.94);color:var(--navy);font-size:14px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.12);border:0;cursor:pointer;transition:transform .15s,background .15s}
+.pcard .cmp:hover{transform:scale(1.08)}
+.pcard .cmp.on{background:var(--brand);color:#fff}
+.pd-actions{display:flex;gap:7px;margin:10px 0 2px;flex-wrap:wrap}
+.pd-actions button{flex:1;padding:9px 11px;font-size:12px;border-radius:10px;box-shadow:none;white-space:nowrap}
+.searchhist{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 11px}
+.searchhist button{background:var(--surf);border:1px solid var(--line);box-shadow:none;color:var(--mute);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:600}
+.searchhist button:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.prog{margin-top:9px;padding-top:8px;border-top:1px solid var(--line2)}
+.prog .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .35s}
+.prog .ptxt{font-size:10.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+.prog.done .ptxt{color:var(--ok);font-weight:600}
+.cmpbar{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:55;max-width:560px;margin:0 auto;background:var(--navy);color:#fff;border-radius:15px;padding:8px 9px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 36px rgba(4,16,32,.32);animation:rise .2s ease}
+.cmpbar .thumbs{display:flex;gap:4px;flex:none}
+.cmpbar .thumbs img{width:28px;height:28px;border-radius:7px;object-fit:cover;background:rgba(255,255,255,.12)}
+.cmpbar .ct{flex:1;min-width:0;font-size:11.5px;font-weight:700;line-height:1.2}
+.cmpbar .ct small{display:block;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.62)}
+.cmpbar button{padding:6px 10px;border-radius:8px;font-size:11px;box-shadow:none;flex:none}
+.cmpbar .go{background:var(--brand);color:#fff}
+.cmpbar .clear{background:rgba(255,255,255,.14);color:#fff;width:28px;padding:0;height:28px}
+body.hascompare{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.hascompare .toastroot{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+.cmpscroll{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cmpcol{flex:0 0 150px;background:var(--surf2);border:1px solid var(--line);border-radius:13px;padding:9px;position:relative}
+.cmpcol .x{position:absolute;top:6px;right:6px;width:23px;height:23px;padding:0;border-radius:7px;background:var(--surf);color:var(--mute);box-shadow:none;font-size:11px;z-index:1}
+.cmpcol .cim{width:100%;height:92px;object-fit:cover;border-radius:9px;background:var(--surf);display:block;margin-bottom:7px}
+.cmpcol .cn{font-size:11.5px;font-weight:700;line-height:1.25;min-height:29px}
+.cmpcol .cb{font-size:9.5px;color:var(--mute);margin:2px 0 5px}
+.cmpcol .cp{font:800 15px Archivo;letter-spacing:-.4px}
+.cmpcol .cs{font-size:10px;color:var(--mute);margin-top:2px}
+.cmpcol .spec{margin-top:6px;padding-top:6px;border-top:1px solid var(--line2);font-size:10px;color:var(--mute);line-height:1.45}
+.cmpcol .spec b{color:var(--ink);font-weight:600}
+.cmpadd{margin-top:8px;width:100%;padding:7px;font-size:11px;border-radius:9px;box-shadow:none}
+.ord .eta{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);padding:2px 8px;border-radius:99px;margin-top:3px}
+.ord .onote{font-size:11.5px;color:var(--mute);background:var(--surf2);border-radius:8px;padding:5px 8px;margin-top:5px;line-height:1.4}
 .toastroot{position:fixed;left:0;right:0;bottom:calc(106px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 14px}
 .toast{background:var(--navy);color:#fff;padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease;max-width:92vw;text-align:center}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}
@@ -397,10 +435,10 @@ footer{max-width:1180px;margin:18px auto 0;padding:0 16px;color:var(--mute);font
 footer b{color:var(--ink)}
 @media(min-width:560px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cats{grid-template-columns:repeat(4,1fr)}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .prov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpis{grid-template-columns:repeat(4,1fr)}
-  .trust{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .trust{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:900px){
   body{padding-bottom:28px}
@@ -426,12 +464,16 @@ footer b{color:var(--ink)}
   .mini .im{height:128px}
   .sec{margin-top:30px}
   .sec h2{font-size:22px}
-  .trust{grid-template-columns:repeat(4,1fr)}
+  .trust{grid-template-columns:repeat(4,minmax(0,1fr))}
   .sheet{align-items:center;padding:24px}
   .panel{border-radius:20px;max-height:84vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
   .pd-hero{height:300px}
   .cta{flex-direction:row;align-items:center;justify-content:space-between;padding:26px 30px}
   .cta button{flex:none}
+  .cmpbar{left:auto;right:24px;bottom:24px;width:380px;max-width:none}
+  body.hascompare{padding-bottom:56px}
+  body.hascompare .toastroot{bottom:96px}
+  .cmpcol{flex-basis:170px}
   footer{margin-left:104px}
 }
 @media(max-width:400px){
@@ -441,7 +483,7 @@ footer b{color:var(--ink)}
   .hicons{gap:4px}
   .slide h3{font-size:24px}
   .hero{height:224px}
-  .cats{grid-template-columns:repeat(4,1fr);gap:7px}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
   .cat{padding:10px 4px 8px;font-size:10.5px}
   .cat .ci{width:40px;height:40px;font-size:19px}
   .grid{gap:9px}
@@ -463,7 +505,7 @@ footer b{color:var(--ink)}
     </button>
     <div class="hicons">
       <button class="hb" id="langBtn" data-a="lang" aria-label="Change language">বাং</button>
-      <button class="hb" id="themeBtn" data-a="theme" aria-label="Toggle dark mode">🌙</button>
+      <button class="hb" id="themeBtn" data-a="theme" aria-label="Change theme">🌙</button>
       <button class="hb" data-a="notifications" aria-label="Notifications">🔔<b id="notifBadge"></b></button>
       <button class="hb" data-a="tab" data-v="cart" aria-label="Cart">🛒<b id="cartBadge"></b></button>
     </div>
@@ -484,6 +526,7 @@ footer b{color:var(--ink)}
 </div>
 <main id="app"></main>
 <footer>কৈ পাই · A hyperlocal marketplace concept for Dhaka. Sample data and demonstration photography. Prices, stock and ratings are illustrative.<br><b>Built for local shops and trusted hands.</b></footer>
+<div id="compareRoot"></div>
 <nav id="nav" aria-label="Main navigation"></nav>
 <div id="sheetRoot"></div>
 <div class="toastroot" id="toastRoot" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -559,7 +602,7 @@ var IMG={
 
 </script>
 <script>
-var LS='koipai.v3', CUR='৳', LANG=(function(){try{return localStorage.getItem('koipai.lang')||'en'}catch(e){return 'en'}})(), THEME=(function(){try{return localStorage.getItem('koipai.theme')||'light'}catch(e){return 'light'}})();
+var LS='koipai.v5', CUR='৳', LANG=(function(){try{return localStorage.getItem('koipai.lang')||'en'}catch(e){return 'en'}})(), THEME=(function(){try{return localStorage.getItem('koipai.theme')||'light'}catch(e){return 'light'}})();
 var CATS=[
  {id:'Electronics',bn:'ইলেকট্রনিক্স',ic:'📺',c:'#e06d6d'},
  {id:'Electrical',bn:'ইলেকট্রিক্যাল',ic:'💡',c:'#dfa43a'},
@@ -620,7 +663,31 @@ var P=[
  {k:'container',n:'Storage Container Set (6)',bn:'স্টোরেজ কন্টেইনার',c:'Home',b:'RFL',mrp:750,rt:4.3,rv:211,img:'container',sp:{Pieces:'6',Material:'BPA-free plastic',Lids:'Airtight',Use:'Pantry + fridge'},d:'Stackable airtight containers in six sizes to keep rice, spices, pulses and snacks fresh.'},
  {k:'bottle',n:'Steel Water Bottle 1L',bn:'স্টিল বোতল',c:'Home',b:'RFL',mrp:520,rt:4.5,rv:302,img:'bottle',sp:{Capacity:'1 L',Material:'304 stainless steel',Insulation:'Double wall',Keeps:'Cold 12 hrs'},d:'Double-wall insulated steel bottle that keeps drinks cold for up to twelve hours. Leak-proof cap.'},
  {k:'mop',n:'Spin Mop with Bucket',bn:'স্পিন মপ',c:'Home',b:'RFL',mrp:1650,rt:4.4,rv:176,img:'mop',sp:{Bucket:'360° spin',Handle:'Adjustable steel',Mop:'Microfibre',Wheels:'No'},d:'Hands-free spin mop set with a microfibre head and a sturdy bucket with a foot pedal.'},
- {k:'mat',n:'Door Mat 60×40',bn:'ডোর ম্যাট',c:'Home',b:'Local',mrp:350,rt:4.2,rv:194,img:'mat',sp:{Size:'60 × 40 cm',Material:'Coir + rubber',Backing:'Anti-slip',Use:'Indoor + outdoor'},d:'Durable coir door mat with an anti-slip rubber backing that traps dust at the entrance.'}
+ {k:'mat',n:'Door Mat 60×40',bn:'ডোর ম্যাট',c:'Home',b:'Local',mrp:350,rt:4.2,rv:194,img:'mat',sp:{Size:'60 × 40 cm',Material:'Coir + rubber',Backing:'Anti-slip',Use:'Indoor + outdoor'},d:'Durable coir door mat with an anti-slip rubber backing that traps dust at the entrance.'},
+ {k:'tablefan',n:'Table Fan 16"',bn:'টেবিল ফ্যান',c:'Electronics',b:'Walton',mrp:3600,rt:4.4,rv:188,tag:'Popular',img:'fan',sp:{Size:'16 inch',Speed:'3 speed',Power:'55 W',Warranty:'1 year'},d:'Three-speed table fan with a quiet copper motor, wide oscillation and a sturdy stand for everyday rooms.'},
+ {k:'iron',n:'Steam Iron 1.2L',bn:'স্টিম আয়রন',c:'Electronics',b:'Philips',mrp:2650,rt:4.5,rv:164,img:'kettle',sp:{Tank:'1.2 L',Power:'1800 W',Sole:'Ceramic',Warranty:'2 years'},d:'Fast-heating steam iron with a ceramic soleplate, vertical steam and an anti-drip system.'},
+ {k:'router',n:'WiFi Router AC1200',bn:'ওয়াইফাই রাউটার',c:'Electronics',b:'TP-Link',mrp:4600,rt:4.6,rv:212,tag:'New',img:'tv',sp:{Speed:'AC1200',Bands:'Dual band',Ports:'4 LAN',Antennas:'4'},d:'Dual-band router with four antennas for stable coverage across a small home or office.'},
+ {k:'smartbulb',n:'Smart LED Bulb 9W',bn:'স্মার্ট বাল্ব',c:'Electronics',b:'Xiaomi',mrp:1100,rt:4.4,rv:97,img:'bulb',sp:{Power:'9 W',Colours:'16M RGB',Control:'App + voice',Fitting:'B22'},d:'Wi-Fi smart bulb with app control, schedules and tunable white and colour light.'},
+ {k:'socket',n:'Modular Socket 16A',bn:'মডুলার সকেট',c:'Electrical',b:'MK',mrp:210,rt:4.3,rv:256,img:'switch',sp:{Rating:'16 A',Type:'3 pin',Plate:'Modular',Standard:'BS 1363'},d:'Heavy-duty modular socket for air-conditioners and kitchen appliances with a shuttered face.'},
+ {k:'ceilingrose',n:'Ceiling Rose & Hook',bn:'সিলিং রোজ',c:'Electrical',b:'Local',mrp:180,rt:4.1,rv:148,img:'wire',sp:{Type:'Ceiling rose',Hook:'Steel',Rating:'6 A',Pack:'1 set'},d:'Ceiling rose with an integrated steel hook for pendant lights and fans. Includes fixing screws.'},
+ {k:'doorbell',n:'Wireless Doorbell',bn:'ওয়্যারলেস ডোরবেল',c:'Electrical',b:'Vision',mrp:850,rt:4.3,rv:173,img:'switch',sp:{Range:'100 m',Melodies:'32',Power:'Battery',Weather:'IP44'},d:'Battery-powered wireless doorbell with a long range, 32 chimes and a weather-resistant button.'},
+ {k:'anglevalve',n:'Angle Valve ½"',bn:'অ্যাঙ্গেল ভালভ',c:'Plumbing',b:'Gazi',mrp:360,rt:4.4,rv:205,img:'valve',sp:{Size:'½ inch',Material:'Brass',Finish:'Chrome',Type:'Quarter turn'},d:'Chrome-finished brass angle valve for basins, toilets and geysers with a smooth quarter-turn handle.'},
+ {k:'flexhose',n:'Flexible Hose 1.5m',bn:'ফ্লেক্সিবল হোজ',c:'Plumbing',b:'RFL',mrp:290,rt:4.2,rv:231,img:'handshower',sp:{Length:'1.5 m',Material:'SS braided',Fittings:'½ inch',Use:'Basin + geyser'},d:'Stainless-steel braided flexible connector with crimped ends for a leak-free plumbing link.'},
+ {k:'floordrain',n:'Floor Drain 4"',bn:'ফ্লোর ড্রেন',c:'Plumbing',b:'RFL',mrp:320,rt:4.1,rv:119,img:'cistern',sp:{Size:'4 inch',Material:'PVC',Grate:'SS',Type:'Anti-odour'},d:'Anti-odour floor drain with a stainless grate and a removable trap for easy cleaning.'},
+ {k:'waterfilter',n:'Water Filter Housing 10"',bn:'পানির ফিল্টার হাউজিং',c:'Plumbing',b:'Local',mrp:1600,rt:4.3,rv:88,img:'pump',sp:{Size:'10 inch',Stages:'1',Port:'½ inch',Includes:'Cartridge'},d:'Slim ten-inch filter housing with cartridge, wall bracket and fittings for point-of-use filtration.'},
+ {k:'teflontape',n:'PTFE Tape (5 pack)',bn:'টেফলন টেপ',c:'Fittings',b:'Local',mrp:110,rt:4.2,rv:342,img:'sealant',sp:{Width:'12 mm',Length:'10 m',Pack:'5 rolls',Use:'Thread sealing'},d:'Five rolls of PTFE thread seal tape for leak-free joints on taps, valves and shower lines.'},
+ {k:'reducer',n:'PVC Reducer 1"–¾"',bn:'পিভিসি রিডিউসার',c:'Fittings',b:'RFL',mrp:160,rt:4.1,rv:127,img:'elbow',sp:{Size:'1" × ¾"',Material:'uPVC',Pressure:'10 bar',Joint:'Solvent weld'},d:'Solvent-weld reducer for stepping down PVC pipe diameter in water supply lines.'},
+ {k:'grinder',n:'Angle Grinder 4"',bn:'অ্যাঙ্গেল গ্রাইন্ডার',c:'Tools',b:'Bosch',mrp:5200,rt:4.6,rv:142,tag:'Trade pick',img:'drill',sp:{Disc:'4 inch',Power:'720 W',Speed:'11,000 rpm',Warranty:'1 year'},d:'Compact angle grinder for cutting and grinding metal, tile and masonry with a lockable spindle.'},
+ {k:'toolbox',n:'18" Tool Box',bn:'টুল বক্স',c:'Tools',b:'Stanley',mrp:1950,rt:4.4,rv:96,img:'screwdrivers',sp:{Size:'18 inch',Material:'Steel',Tray:'Removable',Latch:'Metal'},d:'Powder-coated steel tool box with a removable tray and a secure metal latch.'},
+ {k:'level',n:'Spirit Level 24"',bn:'স্পিরিট লেভেল',c:'Tools',b:'Stanley',mrp:990,rt:4.5,rv:118,img:'tape',sp:{Length:'24 inch',Vials:'3',Body:'Aluminium',Accuracy:'0.5 mm/m'},d:'Aluminium spirit level with three vials for accurate levelling of shelves, frames and tiles.'},
+ {k:'doorchain',n:'Door Chain Brass',bn:'ডোর চেইন',c:'Hardware',b:'Local',mrp:260,rt:4.2,rv:184,img:'lock',sp:{Material:'Brass',Finish:'Polished',Length:'12 cm',Screws:'Included'},d:'Brass door chain and slide for extra security on main doors, with matching screws.'},
+ {k:'towerbolt',n:'Tower Bolt 6"',bn:'টাওয়ার বোল্ট',c:'Hardware',b:'Local',mrp:340,rt:4.3,rv:209,img:'hinge',sp:{Length:'6 inch',Material:'Steel',Finish:'Chrome',Screws:'Included'},d:'Heavy-duty tower bolt with a smooth sliding action for doors, gates and cabinets.'},
+ {k:'bracket',n:'Shelf Bracket (Pair)',bn:'শেলফ ব্র্যাকেট',c:'Hardware',b:'Hafele',mrp:420,rt:4.4,rv:132,img:'handle',sp:{Size:'250 mm',Material:'Steel',Finish:'White',Load:'25 kg pair'},d:'Powder-coated steel shelf brackets sold as a pair, with fixings for masonry walls.'},
+ {k:'spraypaint',n:'Spray Paint 400ml',bn:'স্প্রে পেইন্ট',c:'Paint',b:'Asian Paints',mrp:560,rt:4.3,rv:156,img:'paint',sp:{Volume:'400 ml',Finish:'Gloss',Coverage:'1.5 m²',Dry:'20 min'},d:'Quick-drying aerosol spray paint for touch-ups on metal, wood and plastic.'},
+ {k:'putty',n:'Wall Putty 5kg',bn:'ওয়াল পুট্টি',c:'Paint',b:'Berger',mrp:820,rt:4.5,rv:189,img:'primer',sp:{Weight:'5 kg',Type:'Water based',Coverage:'12–15 m²',Sanding:'Easy'},d:'Smooth white wall putty for filling minor dents before primer and paint.'},
+ {k:'wallclock',n:'Wall Clock 12"',bn:'ওয়াল ক্লক',c:'Home',b:'RFL',mrp:920,rt:4.4,rv:174,img:'container',sp:{Size:'12 inch',Movement:'Quartz',Power:'1 AA',Frame:'Plastic'},d:'Silent-sweep wall clock with a clear dial and a slim frame for living rooms and offices.'},
+ {k:'laundrybasket',n:'Laundry Basket 40L',bn:'লন্ড্রি বাস্কেট',c:'Home',b:'RFL',mrp:740,rt:4.2,rv:143,img:'mop',sp:{Capacity:'40 L',Material:'Plastic',Handles:'2',Colour:'Grey'},d:'Ventilated laundry basket with two handles and a stackable shape for small homes.'},
+ {k:'ceilinglight',n:'Ceiling Light 24W',bn:'সিলিং লাইট',c:'Home',b:'Philips',mrp:1450,rt:4.6,rv:201,tag:'Best seller',img:'tube',sp:{Power:'24 W',Light:'Cool white',Lumen:'2200 lm',Life:'25,000 hrs'},d:'Slim LED ceiling light with even diffusion and low power use for bedrooms and corridors.'}
 ];
 var SHOPS=[
  {id:'s1',name:'Green Road Electrical & Hardware',area:'Dhanmondi, Dhaka',phone:'01700 000 101',fee:40,km:1.2,eta:25,rt:4.6,rv:386,img:'shop1',tag:'Top rated',open:9,close:21,cats:['Electrical','Fittings','Tools','Hardware'],f:1.00},
@@ -630,7 +697,9 @@ var SHOPS=[
  {id:'s5',name:'Gulshan Home Appliance Centre',area:'Gulshan, Dhaka',phone:'01700 000 105',fee:80,km:3.2,eta:40,rt:4.7,rv:312,img:'shop3',tag:'Premium',open:10,close:21,cats:['Electronics','Home','Fittings'],f:1.07},
  {id:'s6',name:'Old Dhaka Paint House',area:'Old Dhaka',phone:'01700 000 106',fee:50,km:5.5,eta:50,rt:4.2,rv:142,img:'shop4',tag:'Paint specialist',open:9,close:20,cats:['Paint','Tools','Hardware'],f:0.96},
  {id:'s7',name:'Mohammadpur Sanitary Mart',area:'Mohammadpur, Dhaka',phone:'01700 000 107',fee:20,km:2.8,eta:30,rt:4.4,rv:221,img:'shop2',tag:'Nearby',open:9,close:21,cats:['Plumbing','Fittings','Home'],f:0.97},
- {id:'s8',name:'Bashundhara Hardware Hub',area:'Bashundhara, Dhaka',phone:'01700 000 108',fee:40,km:7.1,eta:50,rt:4.5,rv:187,img:'shop1',tag:'Bulk orders',open:9,close:21,cats:['Electrical','Tools','Hardware','Paint'],f:0.99}
+ {id:'s8',name:'Bashundhara Hardware Hub',area:'Bashundhara, Dhaka',phone:'01700 000 108',fee:40,km:7.1,eta:50,rt:4.5,rv:187,img:'shop1',tag:'Bulk orders',open:9,close:21,cats:['Electrical','Tools','Hardware','Paint'],f:0.99},
+ {id:'s9',name:'Badda Home & Electricals',area:'Badda, Dhaka',phone:'01700 000 109',fee:50,km:8.3,eta:55,rt:4.3,rv:121,img:'shop3',tag:'Home + electrical',open:9,close:21,cats:['Electronics','Electrical','Home','Paint'],f:0.98},
+ {id:'s10',name:'Motijheel Hardware & Tools',area:'Motijheel, Dhaka',phone:'01700 000 110',fee:35,km:5.9,eta:40,rt:4.4,rv:156,img:'shop4',tag:'Trade prices',open:9,close:20,cats:['Tools','Hardware','Fittings','Paint'],f:0.95}
 ];
 var PROS=[
  {id:'r1',name:'Dhaka PipeCare',trade:'Plumber',area:'Dhanmondi · Mohammadpur',phone:'01700 000 201',rt:4.8,jobs:312,img:'pro2',verified:1,about:'Licensed plumbing team for leaks, fittings and bathroom upgrades. Parts quoted before work starts.',svc:[{n:'Tap / shower fitting',price:350,dur:'45 min'},{n:'Leak detection & repair',price:450,dur:'1 hr'},{n:'Basin / sink installation',price:650,dur:'1.5 hr'},{n:'Water-line maintenance',price:500,dur:'1 hr'},{n:'Geyser installation',price:900,dur:'2 hr'}]},
@@ -640,14 +709,18 @@ var PROS=[
  {id:'r5',name:'ColourHouse Painters',trade:'Painter',area:'Mohammadpur · Lalmatia',phone:'01700 000 205',rt:4.6,jobs:143,img:'pro4',verified:1,about:'Interior painting and waterproofing with dust sheets and clean-up included.',svc:[{n:'Single room painting',price:4500,dur:'1 day'},{n:'Touch-up work',price:1200,dur:'3 hr'},{n:'Waterproofing',price:3500,dur:'1 day'},{n:'Full flat painting',price:15000,dur:'3 days'}]},
  {id:'r6',name:'ShineHome Cleaning',trade:'Cleaning',area:'Dhanmondi · Lalmatia',phone:'01700 000 206',rt:4.7,jobs:389,img:'pro5',verified:1,about:'Trained cleaning crews with their own supplies for homes and small offices.',svc:[{n:'Deep home cleaning',price:2500,dur:'3 hr'},{n:'Sofa cleaning',price:1200,dur:'1.5 hr'},{n:'Kitchen cleaning',price:1500,dur:'2 hr'},{n:'Bathroom cleaning',price:900,dur:'1 hr'}]},
  {id:'r7',name:'FixIt Appliance Care',trade:'Appliance Repair',area:'Bashundhara · Baridhara',phone:'01700 000 207',rt:4.5,jobs:264,img:'pro7',verified:1,about:'Repairs for washing machines, fridges, ovens and microwaves with a 30-day service warranty.',svc:[{n:'Washing machine repair',price:600,dur:'1 hr'},{n:'Fridge repair',price:700,dur:'1.5 hr'},{n:'Oven repair',price:550,dur:'1 hr'},{n:'Microwave repair',price:500,dur:'45 min'}]},
- {id:'r8',name:'GreenGuard Pest Control',trade:'Pest Control',area:'All Dhaka',phone:'01700 000 208',rt:4.6,jobs:198,img:'pro8',verified:1,about:'Safe, odour-controlled pest treatment for homes, kitchens and offices.',svc:[{n:'General pest treatment',price:1800,dur:'2 hr'},{n:'Termite treatment',price:4500,dur:'1 day'},{n:'Mosquito control',price:1200,dur:'1 hr'},{n:'Rodent control',price:1500,dur:'1.5 hr'}]}
+ {id:'r8',name:'GreenGuard Pest Control',trade:'Pest Control',area:'All Dhaka',phone:'01700 000 208',rt:4.6,jobs:198,img:'pro8',verified:1,about:'Safe, odour-controlled pest treatment for homes, kitchens and offices.',svc:[{n:'General pest treatment',price:1800,dur:'2 hr'},{n:'Termite treatment',price:4500,dur:'1 day'},{n:'Mosquito control',price:1200,dur:'1 hr'},{n:'Rodent control',price:1500,dur:'1.5 hr'}]},
+ {id:'r9',name:'SmartHome Installs',trade:'CCTV & Network',area:'Gulshan · Badda · Banani',phone:'01700 000 209',rt:4.6,jobs:137,img:'pro7',verified:1,about:'CCTV, networking and smart-home installation with clean cable routing and a walkthrough at handover.',svc:[{n:'CCTV camera installation',price:1500,dur:'2 hr'},{n:'WiFi & networking setup',price:900,dur:'1 hr'},{n:'Smart doorbell setup',price:700,dur:'1 hr'},{n:'TV wall mounting',price:800,dur:'1.5 hr'}]},
+ {id:'r10',name:'GreenSpace Garden Care',trade:'Gardening',area:'Dhanmondi · Uttara',phone:'01700 000 210',rt:4.5,jobs:92,img:'pro8',verified:0,about:'Balcony and rooftop garden care, seasonal planting and lawn upkeep with advice on low-water plants.',svc:[{n:'Balcony garden setup',price:1800,dur:'3 hr'},{n:'Plant care visit',price:600,dur:'1 hr'},{n:'Lawn mowing',price:1200,dur:'2 hr'},{n:'Tree pruning',price:1500,dur:'2 hr'}]}
 ];
 var VOUCHERS=[
  {id:'WELCOME100',off:100,min:500,label:'৳100 off your first order'},
  {id:'FIRST50',off:50,min:300,label:'৳50 off orders over ৳300'},
  {id:'SAVE150',off:150,min:1500,label:'৳150 off orders over ৳1,500'},
  {id:'FREESHIP',ship:1,min:800,label:'Free delivery over ৳800'},
- {id:'WINTER200',off:200,min:2500,label:'৳200 off orders over ৳2,500'}
+ {id:'WINTER200',off:200,min:2500,label:'৳200 off orders over ৳2,500'},
+ {id:'MONSOON250',off:250,min:3000,label:'৳250 off orders over ৳3,000'},
+ {id:'NEWSHOP100',off:100,min:700,label:'৳100 off your first order from a new shop'}
 ];
 var REVIEW_POOL={
  Electronics:[['Works exactly as described. The shop confirmed quickly and it was packed well.','Ayesha R.'],['Good value for the price. It is quiet and the finish looks premium.','Rakib H.'],['Picked it up from the Dhanmondi store the same afternoon. Genuine product.','Nusrat J.']],
@@ -659,30 +732,31 @@ var REVIEW_POOL={
  Paint:[['Coverage was as promised and the colour is even.','Shirin T.'],['Low smell, dried overnight. Shop advised the right primer.','Mahmud K.'],['Good value for a 4 litre tin.','Priya D.']],
  Home:[['Good quality for everyday use. Delivery was quick.','Fahima R.'],['Exactly like the photo. The shop confirmed stock before dispatch.','Rashed B.'],['Bought two — both were well packed.','Lima C.']]
 };
-var TRUST=[['🚚','Local delivery','From your neighbourhood shops'],['🛡️','Verified providers','ID and trade checked'],['💸','Compare 8 shops','Lowest price highlighted'],['🔄','Easy returns','7 days for unused goods']];
-var tmap={'Home':'হোম','Shop':'দোকান','Services':'সেবা','Cart':'কার্ট','Orders':'অর্ডার','Account':'অ্যাকাউন্ট','Categories':'ক্যাটাগরি','Deals of the day':'আজকের সেরা অফার','Nearby shops':'কাছের দোকান','Popular right now':'এখন জনপ্রিয়','Home services near you':'আপনার কাছে হোম সার্ভিস','See all':'সব দেখুন','Add':'যোগ করুন','Book':'বুক করুন','Book now':'এখনই বুক করুন','Search':'খুঁজুন','All':'সব','Filters':'ফিল্টার','Sort':'সাজান','In stock only':'শুধু স্টকে আছে','Place order':'অর্ডার করুন','Continue':'চালিয়ে যান','Profile':'প্রোফাইল','Favourites':'প্রিয় তালিকা','Addresses':'ঠিকানা','Vouchers':'ভাউচার','My business':'আমার ব্যবসা','Help & terms':'সহায়তা ও শর্ত','Settings':'সেটিংস','My orders':'আমার অর্ডার','Your cart':'আপনার কার্ট','Checkout':'চেকআউট','Delivery':'ডেলিভারি','Pickup':'নিজে সংগ্রহ','Free':'ফ্রি','Total':'মোট','Products':'পণ্য','Providers':'প্রদানকারী','Book a service':'সেবা বুক করুন','View shop':'দোকান দেখুন','Verified':'যাচাইকৃত','Home services':'হোম সার্ভিস','Why কৈ পাই':'কেন কৈ পাই','Save more with vouchers':'ভাউচারে আরও সাশ্রয়','Claim':'নিন','Claimed':'নেওয়া হয়েছে','Active':'সক্রিয়','Completed':'সম্পন্ন','Cancel order':'অর্ডার বাতিল','Reorder':'আবার অর্ডার','Call shop':'দোকানে কল','Shop owner dashboard':'দোকানদার ড্যাশবোর্ড','Service provider dashboard':'সেবা প্রদানকারী ড্যাশবোর্ড'};
+var TRUST=[['🚚','Local delivery','From your neighbourhood shops'],['🛡️','Verified providers','ID and trade checked'],['💸','Compare nearby shops','Lowest price highlighted'],['🔄','Easy returns','7 days for unused goods']];
+var tmap={'Home':'হোম','Shop':'দোকান','Services':'সেবা','Cart':'কার্ট','Orders':'অর্ডার','Account':'অ্যাকাউন্ট','Categories':'ক্যাটাগরি','Deals of the day':'আজকের সেরা অফার','Nearby shops':'কাছের দোকান','Popular right now':'এখন জনপ্রিয়','Home services near you':'আপনার কাছে হোম সার্ভিস','See all':'সব দেখুন','Add':'যোগ করুন','Book':'বুক করুন','Book now':'এখনই বুক করুন','Search':'খুঁজুন','All':'সব','Filters':'ফিল্টার','Sort':'সাজান','In stock only':'শুধু স্টকে আছে','Place order':'অর্ডার করুন','Continue':'চালিয়ে যান','Profile':'প্রোফাইল','Favourites':'প্রিয় তালিকা','Addresses':'ঠিকানা','Vouchers':'ভাউচার','My business':'আমার ব্যবসা','Help & terms':'সহায়তা ও শর্ত','Settings':'সেটিংস','My orders':'আমার অর্ডার','Your cart':'আপনার কার্ট','Checkout':'চেকআউট','Delivery':'ডেলিভারি','Pickup':'নিজে সংগ্রহ','Free':'ফ্রি','Total':'মোট','Products':'পণ্য','Providers':'প্রদানকারী','Book a service':'সেবা বুক করুন','View shop':'দোকান দেখুন','Verified':'যাচাইকৃত','Home services':'হোম সার্ভিস','Why কৈ পাই':'কেন কৈ পাই','Save more with vouchers':'ভাউচারে আরও সাশ্রয়','Claim':'নিন','Claimed':'নেওয়া হয়েছে','Active':'সক্রিয়','Past':'পুরোনো','About':'সম্পর্কে','Completed':'সম্পন্ন','Cancel order':'অর্ডার বাতিল','Reorder':'আবার অর্ডার','Call shop':'দোকানে কল','Shop owner dashboard':'দোকানদার ড্যাশবোর্ড','Service provider dashboard':'সেবা প্রদানকারী ড্যাশবোর্ড'};
 function t(s){return LANG==='bn'&&tmap[s]?tmap[s]:s}
+function nmOf(p){return LANG==='bn'&&p&&p.bn?p.bn:(p&&(p.n||p.name))||''}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function num(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
-function money(n){return CUR+Math.round(n).toLocaleString('en-US')}
+function money(n){n=Number(n);if(!isFinite(n))n=0;return CUR+Math.round(n).toLocaleString('en-US')}
 function hash(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
 function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
 function val(id){var e=$(id);return e?e.value.trim():''}
+function loadList(key,cap){try{var a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a.slice(0,cap||8):[]}catch(e){return[]}}
+function saveList(key,a){try{localStorage.setItem(key,JSON.stringify(a))}catch(e){}}
 function catImg(c){return {Electronics:'tv',Electrical:'bulb',Plumbing:'mixer',Fittings:'valve',Tools:'drill',Hardware:'lock',Paint:'paint',Home:'pan'}[c]||'hero2'}
 function catOf(c){return CATS.filter(function(x){return x.id===c})[0]||CATS[0]}
 function imgFor(p){return IMG[p.img]||IMG[catImg(p.c)]||IMG.hero2}
 function shopOpen(sh){var h=new Date().getHours();return h>=sh.open&&h<sh.close}
-function stars(r){return '★ '+(Math.round(r*10)/10).toFixed(1)}
-function iconFor(){return '🧰'}
 
 var S=null,ME=null,sheetReturnFocus=null;
-var V={tab:'home',cat:'All',q:'',sort:'popular',stockOnly:false,band:'all',sub:null,sheet:null,mode:'delivery',pay:'Cash',ordersTab:'active',shopFocus:null,bizChoice:null,heroi:0};
+var V={tab:'home',cat:'All',q:'',sort:'popular',stockOnly:false,openOnly:false,band:'all',sheet:null,mode:'delivery',pay:'Cash',ordersTab:'active',shopFocus:null,heroi:0,compare:[],recent:[],searches:[],lastOrder:0,lastBook:0};
 function getUid(){var u=null;try{u=localStorage.getItem('koipai.uid')}catch(e){}if(!u){u='cust-'+Math.random().toString(36).slice(2,9);try{localStorage.setItem('koipai.uid',u)}catch(e){}}return u}
 function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function saveView(){
-  try{var v={tab:V.tab,cat:V.cat,q:V.q,sort:V.sort,stockOnly:V.stockOnly,band:V.band,mode:V.mode,pay:V.pay,ordersTab:V.ordersTab,shopFocus:V.shopFocus||null};
+   try{var v={tab:V.tab,cat:V.cat,q:V.q,sort:V.sort,stockOnly:V.stockOnly,openOnly:V.openOnly,band:V.band,mode:V.mode,pay:V.pay,ordersTab:V.ordersTab,shopFocus:V.shopFocus||null};
     localStorage.setItem('koipai.view',JSON.stringify(v))}catch(e){}
 }
 function loadView(){
@@ -693,6 +767,7 @@ function loadView(){
     if(o.sort)V.sort=o.sort;
     if(o.band)V.band=o.band;
     if(typeof o.stockOnly==='boolean')V.stockOnly=o.stockOnly;
+    if(typeof o.openOnly==='boolean')V.openOnly=o.openOnly;
     if(o.mode)V.mode=o.mode;
     if(o.pay)V.pay=o.pay;
     if(o.ordersTab)V.ordersTab=o.ordersTab;
@@ -700,6 +775,7 @@ function loadView(){
   }catch(e){}
 }
 function profile(){return (S.profiles&&S.profiles[ME.uid])||{}}
+function coVal(id,fallback){var d=V.co;return d&&d[id]!=null?d[id]:(fallback||'')}
 function favs(){return (S.favorites&&S.favorites[ME.uid])||[]}
 function vouchersOf(){return (S.vouchers&&S.vouchers[ME.uid])||[]}
 function role(){if(!ME)return 'customer';var d=null;try{d=sessionStorage.getItem('koipai.demoRole')}catch(e){}if(d!=='shop'&&d!=='provider')try{d=localStorage.getItem('koipai.demoRole')}catch(e){}if(d==='shop'||d==='provider')return d;if(S.shops[ME.uid])return 'shop';if(S.pros[ME.uid])return 'provider';return 'customer'}
@@ -715,27 +791,37 @@ function buildItems(sh){var items={};var CROSS=['bulb','wire','switch','tape','s
 function prodStatic(k){return P.filter(function(p){return p.k===k})[0]||{k:k,n:k,c:'Hardware',b:'Local',mrp:0,rt:0,rv:0,sp:{},d:''}}
 function seed(){
  var s={seeded:1,shops:{},pros:{},orders:[],bookings:[],profiles:{},favorites:{},vouchers:{},cart:[]};
- SHOPS.forEach(function(sh){s.shops[sh.id]={id:sh.id,name:sh.name,area:sh.area,phone:sh.phone,fee:sh.fee,km:sh.km,eta:sh.eta,rt:sh.rt,rv:sh.rv,img:sh.img,tag:sh.tag,open:sh.open,close:sh.close,cats:sh.cats.slice(),items:buildItems(sh)}});
+ SHOPS.forEach(function(sh){s.shops[sh.id]={id:sh.id,name:sh.name,area:sh.area,phone:sh.phone,fee:sh.fee,km:sh.km,eta:sh.eta,rt:sh.rt,rv:sh.rv,img:sh.img,tag:sh.tag,open:sh.open,close:sh.close,f:sh.f,cats:sh.cats.slice(),items:buildItems(sh)}});
  PROS.forEach(function(p){s.pros[p.id]=JSON.parse(JSON.stringify(p))});
  function linesOf(sid,n){var shop=s.shops[sid],ks=Object.keys(shop.items).filter(function(k){return shop.items[k].stock>2}).slice(0,n);return ks.map(function(k){return {k:k,n:prodStatic(k).n,q:1+(hash(sid+k)%2),price:shop.items[k].price}})}
  function total(lines,fee){return lines.reduce(function(a,l){return a+l.price*l.q},0)+fee}
- var l1=linesOf('s1',2),l2=linesOf('s1',3),l3=linesOf('s1',1);
- s.orders.push({id:'KP-DEMO-A1',cust:'demo-ayesha',shop:'s1',name:'Ayesha Rahman',phone:'01711 234 567',addr:'House 12, Road 5, Dhanmondi',mode:'delivery',pay:'Cash',lines:l1,sub:total(l1,0),fee:40,disc:0,total:total(l1,40),st:'New',ts:Date.now()-1320000,note:'Please call before delivery.',inv:'KP-A1042'});
- s.orders.push({id:'KP-DEMO-A2',cust:'demo-rakib',shop:'s1',name:'Rakib Hasan',phone:'01812 556 900',addr:'',mode:'pickup',pay:'bKash',lines:l2,sub:total(l2,0),fee:0,disc:0,total:total(l2,0),st:'Confirmed',ts:Date.now()-5700000,note:'',inv:'KP-A1041'});
- s.orders.push({id:'KP-DEMO-A3',cust:'demo-nabila',shop:'s1',name:'Nabila Karim',phone:'01913 778 221',addr:'Flat 4B, Green Road, Dhanmondi',mode:'delivery',pay:'Cash',lines:l3,sub:total(l3,0),fee:40,disc:0,total:total(l3,40),st:'Ready',ts:Date.now()-9600000,note:'',inv:'KP-A1038'});
- s.bookings.push({id:'KP-BK-301',cust:'demo-imran',pro:'r1',name:'Imran Chowdhury',phone:'01715 900 120',addr:'Road 8, Dhanmondi',svc:'Leak detection & repair',fee:450,day:'Tomorrow',slot:'11–1 PM',when:'Tomorrow · 11–1 PM',note:'Kitchen sink is dripping under the cabinet.',parts:[],st:'Requested',ts:Date.now()-2400000});
- s.bookings.push({id:'KP-BK-302',cust:'demo-shirin',pro:'r1',name:'Shirin Akter',phone:'01820 443 771',addr:'Mohammadpur, Block C',svc:'Basin / sink installation',fee:650,day:'Today',slot:'3–5 PM',when:'Today · 3–5 PM',note:'New basin already purchased.',parts:['Basin mixer tap'],st:'Confirmed',ts:Date.now()-7800000});
- s.bookings.push({id:'KP-BK-303',cust:'demo-tanvir',pro:'r2',name:'Tanvir Ahmed',phone:'01917 221 665',addr:'Sector 7, Uttara',svc:'Fan installation',fee:350,day:'Tomorrow',slot:'9–11 AM',when:'Tomorrow · 9–11 AM',note:'Two ceiling fans.',parts:['Ceiling fan 56"'],st:'On the way',ts:Date.now()-12600000});
+ var l1=linesOf('s1',2),l2=linesOf('s1',3),l3=linesOf('s1',1),lm=linesOf('s2',2);
+ s.orders.push({id:'KP-DEMO-A1',cust:'demo-a1',shop:'s1',name:'Ayesha Rahman',phone:'01711 234 567',addr:'House 12, Road 5, Dhanmondi',mode:'delivery',pay:'Cash',lines:l1,sub:total(l1,0),fee:40,disc:0,total:total(l1,40),st:'New',ts:Date.now()-1320000,note:'Please call before delivery.',inv:'KP-A1042'});
+ s.orders.push({id:'KP-DEMO-A2',cust:'demo-a2',shop:'s1',name:'Rakib Hasan',phone:'01812 556 900',addr:'',mode:'pickup',pay:'bKash',lines:l2,sub:total(l2,0),fee:0,disc:0,total:total(l2,0),st:'Confirmed',ts:Date.now()-5700000,note:'',inv:'KP-A1041'});
+ s.orders.push({id:'KP-DEMO-A3',cust:'demo-a3',shop:'s1',name:'Nabila Karim',phone:'01913 778 221',addr:'Flat 4B, Green Road, Dhanmondi',mode:'delivery',pay:'Cash',lines:l3,sub:total(l3,0),fee:40,disc:0,total:total(l3,40),st:'Ready',ts:Date.now()-9600000,note:'',inv:'KP-A1038'});
+ s.orders.push({id:'KP-DEMO-MY',cust:getUid(),shop:'s2',name:'Guest shopper',phone:'01700 000 700',addr:'House 7, Road 12, Dhanmondi',mode:'delivery',pay:'Cash',lines:lm,sub:total(lm,0),fee:0,disc:0,total:total(lm,0),st:'Confirmed',ts:Date.now()-3500000,note:'',inv:'KP-A1040'});
+ s.bookings.push({id:'KP-BK-301',cust:'demo-b1',pro:'r1',name:'Imran Chowdhury',phone:'01715 900 120',addr:'Road 8, Dhanmondi',svc:'Leak detection & repair',fee:450,day:'Tomorrow',slot:'11–1 PM',when:'Tomorrow · 11–1 PM',note:'Kitchen sink is dripping under the cabinet.',parts:[],st:'Requested',ts:Date.now()-2400000});
+ s.bookings.push({id:'KP-BK-302',cust:'demo-b2',pro:'r1',name:'Shirin Akter',phone:'01820 443 771',addr:'Mohammadpur, Block C',svc:'Basin / sink installation',fee:650,day:'Today',slot:'3–5 PM',when:'Today · 3–5 PM',note:'New basin already purchased.',parts:['Basin mixer tap'],st:'Confirmed',ts:Date.now()-7800000});
+ s.bookings.push({id:'KP-BK-303',cust:'demo-b3',pro:'r2',name:'Tanvir Ahmed',phone:'01917 221 665',addr:'Sector 7, Uttara',svc:'Fan installation',fee:350,day:'Tomorrow',slot:'9–11 AM',when:'Tomorrow · 9–11 AM',note:'Two ceiling fans.',parts:['Ceiling fan 56"'],st:'On the way',ts:Date.now()-12600000});
+ s.bookings.push({id:'KP-BK-MY',cust:getUid(),pro:'r1',name:'Guest shopper',phone:'01700 000 700',addr:'House 7, Road 12, Dhanmondi',svc:'Leak detection & repair',fee:450,day:'Tomorrow',slot:'11–1 PM',when:'Tomorrow · 11–1 PM',note:'Bathroom tap drips at night.',parts:[],st:'Requested',ts:Date.now()-1800000});
  s.profiles[getUid()]={name:'',phone:'',addr:'',addresses:[]};
  return s;
 }
 function loadState(){
- try{var raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
- if(!S||!S.seeded){S=seed();persist()}
- S.cart=S.cart||[];S.profiles=S.profiles||{};S.favorites=S.favorites||{};S.vouchers=S.vouchers||{};S.orders=S.orders||[];S.bookings=S.bookings||[];
  ME={uid:getUid()};
+ try{var raw=localStorage.getItem(LS);if(raw)S=JSON.parse(raw)}catch(e){}
+ if(!S||!S.seeded||!S.shops||!Object.keys(S.shops).length){S=seed();persist()}
+ S.shops=S.shops||{};S.pros=S.pros||{};
+ Object.keys(S.shops).forEach(function(sid){var sh=S.shops[sid];if(!sh)return;if(!sh.items)sh.items={};if(!Array.isArray(sh.cats))sh.cats=[]});
+ Object.keys(S.pros).forEach(function(pid){var pr=S.pros[pid];if(pr&&!Array.isArray(pr.svc))pr.svc=[]});
+ S.cart=Array.isArray(S.cart)?S.cart:[];
+ S.profiles=S.profiles||{};S.favorites=S.favorites||{};S.vouchers=S.vouchers||{};
+ S.orders=Array.isArray(S.orders)?S.orders:[];
+ S.bookings=Array.isArray(S.bookings)?S.bookings:[];
+ S.cart=S.cart.filter(function(c){return !!(c&&S.shops[c.s]&&itemOf(c.s,c.k)&&c.q>0)});
  if(!S.profiles[ME.uid])S.profiles[ME.uid]={name:'',phone:'',addr:'',addresses:[]};
- if(role()!=='customer'&&!sessionStorage.getItem('koipai.tabset')){V.tab='biz';sessionStorage.setItem('koipai.tabset','1')}
+ var r=role(),tabset=false;try{tabset=!!sessionStorage.getItem('koipai.tabset')}catch(e){}
+ if(r!=='customer'&&!tabset){V.tab='biz';try{sessionStorage.setItem('koipai.tabset','1')}catch(e){}}
 }
 function allProducts(){
  var m={};P.forEach(function(p){m[p.k]=p});
@@ -747,46 +833,94 @@ function itemOf(sid,k){var sh=S.shops[sid];return sh&&sh.items?sh.items[k]:null}
 function offers(k){var o=[];Object.keys(S.shops).forEach(function(sid){var it=itemOf(sid,k);if(it&&it.price!=null)o.push({s:S.shops[sid],price:num(it.price),stock:Math.floor(num(it.stock)),id:sid})});return o.sort(function(a,b){return a.price-b.price})}
 function liveOffers(k){return offers(k).filter(function(o){return o.stock>0})}
 function minPrice(k){var l=liveOffers(k);return l.length?l[0].price:null}
+function minOffer(k,prop){var l=liveOffers(k);if(!l.length)return 1e9;return Math.min.apply(null,l.map(function(o){return num(o.s[prop])}))}
 function discountOf(p){var mp=minPrice(p.k);if(!mp||!p.mrp)return 0;var d=Math.round((1-mp/p.mrp)*100);return d>0?d:0}
 function reviewsFor(p){var pool=REVIEW_POOL[p.c]||REVIEW_POOL.Hardware;return pool.map(function(x,i){return {name:x[1],text:x[0],r:i===0?5:4,when:(i+1)*3+' days ago'}})}
 function isActive(st){return ['New','Confirmed','Ready','Packed','Requested','On the way'].indexOf(st)>-1}
 function activeOrders(list){return list.filter(function(o){return isActive(o.st)})}
-function fmtDate(ts){return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
-function fmtTime(ts){return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+function myOrders(){return S.orders.filter(function(o){return o.cust===ME.uid||!o.cust})}
+function myBookings(){return S.bookings.filter(function(b){return b.cust===ME.uid||!b.cust})}
+function fmtDate(ts){var d=new Date(Number(ts));return isFinite(d.getTime())?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}
+function fmtTime(ts){var d=new Date(Number(ts));return isFinite(d.getTime())?d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
 function statusClass(st){return ['Delivered','Collected','Done','Confirmed','Ready'].indexOf(st)>-1?'ok':['Cancelled','Declined'].indexOf(st)>-1?'bad':''}
 function statusTag(st){return '<span class="tag '+statusClass(st)+'">'+esc(st)+'</span>'}
 function stepper(labels,idx){return '<div class="steps">'+labels.map(function(s,i){return '<div class="step '+(i<idx?'done':i===idx?'now':'')+'"><i></i><span>'+s+'</span></div>'}).join('')+'</div>'}
-function orderSteps(o){var m={New:0,Confirmed:1,Ready:2,Packed:2,Delivered:3,Collected:3,Cancelled:1,Declined:1};var i=m[o.st];if(i==null)return '';var labels=o.mode==='pickup'?['Placed','Confirmed','Ready','Collected']:['Placed','Confirmed','Packed','Delivered'];return stepper(labels,i)}
-function bookSteps(b){var m={Requested:0,Confirmed:1,'On the way':2,Done:3,Cancelled:1,Declined:1};var i=m[b.st];if(i==null)return '';return stepper(['Booked','Assigned','On the way','Done'],i)}
+function orderSteps(o){if(o.st==='Cancelled'||o.st==='Declined')return '';var m={New:0,Confirmed:1,Ready:2,Packed:2,Delivered:3,Collected:3,Cancelled:1,Declined:1};var i=m[o.st];if(i==null)return '';var labels=o.mode==='pickup'?['Placed','Confirmed','Ready','Collected']:['Placed','Confirmed','Packed','Delivered'];return stepper(labels,i)}
+function bookSteps(b){if(b.st==='Cancelled'||b.st==='Declined')return '';var m={Requested:0,Confirmed:1,'On the way':2,Done:3,Cancelled:1,Declined:1};var i=m[b.st];if(i==null)return '';return stepper(['Booked','Assigned','On the way','Done'],i)}
 function orderLines(o){return (o.lines||[]).map(function(l){return '<div>'+l.q+' × <b>'+esc(l.n)+'</b></div>'}).join('')}
-function persistProfile(name,phone,addr){var p=profile();p.name=name;p.phone=phone;p.addr=addr;S.profiles[ME.uid]=p;persist()}
 function bestVoucher(total,fees){var ids=vouchersOf(),best=null;VOUCHERS.forEach(function(v){if(ids.indexOf(v.id)<0)return;if(total<v.min)return;var value=v.ship?fees:v.off;if(value<=0)return;if(!best||value>best.value)best={v:v,value:value}});return best}
 function cartGroups(){var g={};S.cart.forEach(function(c){(g[c.s]=g[c.s]||[]).push(c)});return g}
-function calcCart(){var g=cartGroups(),sub=0,fee=0;Object.keys(g).forEach(function(sid){var sh=S.shops[sid];if(!sh)return;var s=0;g[sid].forEach(function(c){var it=itemOf(sid,c.k);if(it)s+=num(it.price)*c.q});sub+=s;fee+=V.mode==='delivery'?(s>=1500?0:num(sh.fee)):0});var total=sub+fee,bv=bestVoucher(total,fee),disc=0,free=false;if(bv){if(bv.v.ship){free=true;disc=fee;fee=0;total=sub}else{disc=Math.min(bv.value,total);total-=disc}}return {g:g,sub:sub,fee:fee,disc:disc,total:total,v:bv?bv.v:null,free:free}}
+function calcCart(){var g=cartGroups(),sub=0,fee=0;Object.keys(g).forEach(function(sid){var sh=S.shops[sid];if(!sh)return;var s=0;g[sid].forEach(function(c){var it=itemOf(sid,c.k);if(it)s+=num(it.price)*c.q});sub+=s;fee+=V.mode==='delivery'?(s>=1500?0:num(sh.fee)):0});var total=sub+fee,bv=bestVoucher(total,fee),disc=0,free=false;if(bv){if(bv.v.ship){free=true;disc=0;total=sub;fee=0}else{disc=Math.min(bv.value,total);total-=disc}}return {g:g,sub:sub,fee:fee,disc:disc,total:total,v:bv?bv.v:null,free:free}}
 function cartCount(){return S.cart.reduce(function(a,c){return a+c.q},0)}
 function addCart(k,sid,q){var it=itemOf(sid,k);if(!it){toast('This shop no longer lists that item');return false}var ex=S.cart.filter(function(c){return c.k===k&&c.s===sid})[0];var cur=ex?ex.q:0;if(cur+q>it.stock){q=it.stock-cur;if(q<=0){toast('Only '+it.stock+' in stock');return false}}if(ex)ex.q+=q;else S.cart.push({k:k,s:sid,q:q});persist();updateChrome();toast(q>1?q+' added to cart':'Added to cart');return true}
 function toast(msg){var root=$('toastRoot');var d=document.createElement('div');d.className='toast';d.textContent=msg;root.appendChild(d);setTimeout(function(){d.remove()},2300)}
+function cmpHas(k){return V.compare.indexOf(k)>-1}
+function toggleCompare(k){
+ var i=V.compare.indexOf(k);
+ if(i>-1)V.compare.splice(i,1);
+ else{if(V.compare.length>=4){toast('Compare up to 4 products at a time');return}V.compare.push(k)}
+ saveList('koipai.compare',V.compare);render(true);
+ toast(i>-1?'Removed from compare':'Added to compare ('+V.compare.length+'/4)');
+}
+function clearCompare(){V.compare=[];saveList('koipai.compare',V.compare);render(true);toast('Comparison cleared')}
+function recentPush(k){
+ V.recent=V.recent.filter(function(x){return x!==k});
+ V.recent.unshift(k);V.recent=V.recent.slice(0,8);saveList('koipai.recent',V.recent);
+}
+function logSearch(q){
+ q=(q||'').trim();if(!q)return;
+ V.searches=V.searches.filter(function(x){return x.toLowerCase()!==q.toLowerCase()});
+ V.searches.unshift(q);V.searches=V.searches.slice(0,6);saveList('koipai.searches',V.searches);
+}
+function renderCompareBar(){
+ var root=$('compareRoot');if(!root)return;
+ if(!V.compare.length){root.innerHTML='';document.body.classList.remove('hascompare');return}
+ var thumbs=V.compare.map(function(k){var p=byKey(k);return '<img src="'+imgFor(p)+'" alt="" title="'+esc(p.n)+'">'}).join('');
+ root.innerHTML='<div class="cmpbar" role="region" aria-label="Product comparison"><div class="thumbs">'+thumbs+'</div><div class="ct">'+V.compare.length+' selected<small>Compare side by side</small></div><button class="go" data-a="sheet" data-v="compare">Compare</button><button class="clear" data-a="clearcompare" aria-label="Clear comparison">✕</button></div>';
+ document.body.classList.add('hascompare');
+}
+function sheetCompare(){
+ if(!V.compare.length)return sheetWrap('Compare products','<div class="empty"><span class="big">⇄</span><b>Nothing to compare yet</b>Tap the compare button on any product card to add it here.<br><br><button data-a="closesheet">Back to shopping</button></div>');
+ var cols=V.compare.map(function(k){
+  var p=byKey(k),pn=nmOf(p),o=liveOffers(k),mp=o.length?o[0].price:null,best=o[0]||null;
+  var specs=Object.keys(p.sp||{}).slice(0,6).map(function(x){return '<div>'+esc(x)+': <b>'+esc(p.sp[x])+'</b></div>'}).join('');
+  return '<div class="cmpcol"><button class="x" data-a="compare" data-k="'+k+'" aria-label="Remove '+esc(pn)+' from compare">✕</button><img class="cim" src="'+imgFor(p)+'" alt="'+esc(pn)+'"><div class="cn">'+esc(pn)+'</div><div class="cb">'+esc(p.b)+' · '+esc(p.c)+'</div><div class="cp">'+(mp?money(mp):'—')+'</div><div class="cs">'+(o.length?o.length+' shop'+(o.length>1?'s':'')+(best?' · '+esc(best.s.area.split(',')[0]):''):'Out of stock nearby')+'</div><div class="spec">'+(specs||'<span class="mute">No specs listed</span>')+'</div><button class="cmpadd" data-a="quick" data-k="'+k+'" data-s="'+(best?best.id:'')+'" '+(best?'':'disabled')+'>'+(best?'Add lowest price':'Unavailable')+'</button></div>';
+ }).join('');
+ return sheetWrap('Compare products','<div class="tiny mute" style="margin-bottom:10px">Prices update from live shop stock. Delivery and vouchers are applied in the cart.</div><div class="cmpscroll">'+cols+'</div><button class="ghost" style="width:100%;margin-top:12px" data-a="clearcompare">Clear comparison</button>');
+}
 var HERO=[
- {img:'hero1',kick:'Shop local',h:'Everyday essentials from shops around you',p:'Compare live prices from eight Dhaka neighbourhood shops and get it delivered today.',act:'tab',v:'shop',btn:'Browse products'},
+ {img:'hero1',kick:'Shop local',h:'Everyday essentials from shops around you',p:'Compare live prices from neighbourhood Dhaka shops and get it delivered today.',act:'tab',v:'shop',btn:'Browse products'},
  {img:'hero2',kick:'Deals of the day',h:'Up to 30% off electrical & fittings',p:'Genuine bulbs, wires, switches and valves at neighbourhood trade prices.',act:'catx',v:'Electrical',btn:'See electrical deals'},
  {img:'hero3',kick:'Trusted hands',h:'Plumbers and electricians you can book',p:'Verified local pros with upfront prices and same-day slots across Dhaka.',act:'tab',v:'services',btn:'Book a service'},
  {img:'hero4',kick:'Paint & refresh',h:'Give your home a fresh coat',p:'Paint, primer, rollers and a painter — all from shops close to you.',act:'catx',v:'Paint',btn:'Explore paint'}
 ];
 function pcard(p){
- var o=liveOffers(p.k),mp=o.length?o[0].price:null,d=discountOf(p),best=o[0]||null,isFav=favs().indexOf(p.k)>-1;
+ var focus=V.shopFocus&&S.shops[V.shopFocus]?V.shopFocus:null,o=liveOffers(p.k),best=null,mp=null,d=0,shopsn='';
+ if(focus){
+  var fo=itemOf(focus,p.k),st=fo?Math.floor(num(fo.stock)):0;
+  if(fo&&st>0){best={s:S.shops[focus],price:num(fo.price),stock:st,id:focus};mp=best.price}
+  d=(mp&&p.mrp&&p.mrp>mp)?Math.round((1-mp/p.mrp)*100):0;
+  shopsn=fo?(st>0?('At this shop · '+S.shops[focus].eta+' min'):'Out of stock here'):'Not listed at this shop';
+ }else{
+  best=o[0]||null;mp=best?best.price:null;d=discountOf(p);
+  shopsn=o.length?('from '+o.length+' shop'+(o.length>1?'s':'')+' · '+best.s.eta+' min'):'Out of stock nearby';
+ }
+ var isFav=favs().indexOf(p.k)>-1,isCmp=cmpHas(p.k),pn=nmOf(p);
  return '<article class="pcard">'+
-  '<div class="imwrap"><button data-a="product" data-k="'+p.k+'" aria-label="View '+esc(p.n)+'"><img loading="lazy" src="'+imgFor(p)+'" alt="'+esc(p.n)+'"></button>'+
+  '<div class="imwrap"><button data-a="product" data-k="'+p.k+'" aria-label="View '+esc(pn)+'"><img loading="lazy" src="'+imgFor(p)+'" alt="'+esc(pn)+'"></button>'+
   (d>0?'<span class="off">-'+d+'%</span>':'')+
-  '<button class="fav '+(isFav?'on':'')+'" data-a="fav" data-k="'+p.k+'" aria-label="'+(isFav?'Remove ':'Add ')+esc(p.n)+(isFav?' from favourites':' to favourites')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'♥':'♡')+'</button></div>'+
-  '<div class="bd"><div class="brand">'+esc(p.b)+' · '+esc(p.c)+'</div><div class="nm">'+esc(p.n)+'</div>'+
-  '<div class="rt"><span class="star">★</span><b>'+(Math.round(p.rt*10)/10).toFixed(1)+'</b><span>('+p.rv+')</span></div>'+
-  '<div class="shopsn">'+(o.length?('from '+o.length+' shop'+(o.length>1?'s':'')+' · '+S.shops[best.id].eta+' min'):'Out of stock nearby')+'</div>'+
-  '<div class="foot"><div class="price">'+(mp?money(mp):'—')+(p.mrp>mp?'<s>'+money(p.mrp)+'</s>':'')+'</div>'+
+  '<button class="fav '+(isFav?'on':'')+'" data-a="fav" data-k="'+p.k+'" aria-label="'+(isFav?'Remove ':'Add ')+esc(pn)+(isFav?' from favourites':' to favourites')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'♥':'♡')+'</button>'+
+  '<button class="cmp '+(isCmp?'on':'')+'" data-a="compare" data-k="'+p.k+'" aria-label="'+(isCmp?'Remove from compare':'Compare ')+esc(pn)+'" aria-pressed="'+(isCmp?'true':'false')+'">⇄</button></div>'+
+  '<div class="bd"><div class="brand">'+esc(p.b)+' · '+esc(p.c)+(p.tag?'<span class="ptag">'+esc(p.tag)+'</span>':'')+'</div><div class="nm">'+esc(pn)+'</div>'+
+  '<div class="rt"><span class="star">★</span><b>'+(Math.round((Number(p.rt)||0)*10)/10).toFixed(1)+'</b><span>('+(Number(p.rv)||0)+')</span></div>'+
+  '<div class="shopsn">'+shopsn+'</div>'+
+  '<div class="foot"><div class="price">'+(mp?money(mp):'—')+(mp&&p.mrp>mp?'<s>'+money(p.mrp)+'</s>':'')+'</div>'+
   '<button class="quick" data-a="quick" data-k="'+p.k+'" data-s="'+(best?best.id:'')+'" '+(best?'':'disabled')+' aria-label="Add to cart">＋</button></div></div></article>';
 }
 function miniCard(p){
  var o=liveOffers(p.k),mp=o.length?o[0].price:null,d=discountOf(p),best=o[0]||null;
- return '<button class="mini" data-a="product" data-k="'+p.k+'"><span class="im"><img loading="lazy" src="'+imgFor(p)+'" alt="'+esc(p.n)+'">'+(d>0?'<span class="off">-'+d+'%</span>':'')+'</span><span class="bd"><span class="nm">'+esc(p.n)+'</span><span class="st">'+esc(S.shops[best.id].area.split(',')[0])+'</span><span class="pr">'+(mp?money(mp):'—')+(p.mrp>mp?'<s>'+money(p.mrp)+'</s>':'')+'</span></span></button>';
+ var where=best&&S.shops[best.id]?S.shops[best.id].area.split(',')[0]:'Out of stock';
+ return '<button class="mini" data-a="product" data-k="'+p.k+'"><span class="im"><img loading="lazy" src="'+imgFor(p)+'" alt="'+esc(nmOf(p))+'">'+(d>0?'<span class="off">-'+d+'%</span>':'')+'</span><span class="bd"><span class="nm">'+esc(nmOf(p))+'</span><span class="st">'+esc(where)+'</span><span class="pr">'+(mp?money(mp):'—')+(mp&&p.mrp>mp?'<s>'+money(p.mrp)+'</s>':'')+'</span></span></button>';
 }
 function shopCard(sh){
  var open=shopOpen(sh);
@@ -806,13 +940,15 @@ function providerCard(pr){
 function vHome(){
  var deal=P.filter(function(p){return discountOf(p)>0}).sort(function(a,b){return discountOf(b)-discountOf(a)}).slice(0,8);
  var pop=P.slice().sort(function(a,b){return b.rv-a.rv}).slice(0,8);
- var shops=Object.keys(S.shops).map(function(k){return S.shops[k]});
- var hero=HERO.map(function(h,i){return '<div class="slide '+(i===V.heroi?'on':'')+'" style="background-image:url('+IMG[h.img]+')"><div class="inner"><div class="kick">'+h.kick+'</div><h3>'+h.h+'</h3><p>'+h.p+'</p><button data-a="'+h.act+'" data-v="'+h.v+'">'+h.btn+' →</button></div></div>'}).join('');
+  var shops=Object.keys(S.shops).map(function(k){return S.shops[k]});
+  var recent=V.recent.filter(function(k){return P.some(function(p){return p.k===k})}).slice(0,8);
+  var recentBlock=recent.length?'<div class="sec"><div><h2>Recently viewed</h2><div class="sub">Pick up where you left off</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="hscroll">'+recent.map(function(k){return miniCard(byKey(k))}).join('')+'</div>':'';
+ var hero=HERO.map(function(h,i){return '<div class="slide '+(i===V.heroi?'on':'')+'" style="background-image:url('+IMG[h.img]+')"'+(i===V.heroi?'':' inert aria-hidden="true"')+'><div class="inner"><div class="kick">'+h.kick+'</div><h3>'+h.h+'</h3><p>'+h.p+'</p><button data-a="'+h.act+'" data-v="'+h.v+'">'+h.btn+' →</button></div></div>'}).join('');
  var dots=HERO.map(function(h,i){return '<button type="button" class="'+(i===V.heroi?'on':'')+'" data-a="hero" data-v="'+i+'" aria-label="Show slide '+(i+1)+'" aria-pressed="'+(i===V.heroi)+'"></button>'}).join('');
  return '<section class="hero">'+hero+'<div class="dots">'+dots+'</div></section>'+
  '<div class="cats">'+CATS.map(function(c){return '<button class="cat" data-a="catx" data-v="'+c.id+'" style="--cc:'+c.c+'"><span class="ci">'+c.ic+'</span>'+esc(LANG==='bn'?c.bn:c.id)+'<small>'+P.filter(function(p){return p.c===c.id}).length+' items</small></button>'}).join('')+'</div>'+
- '<div class="sec"><div><h2>'+t('Deals of the day')+'</h2><div class="sub">Best local prices, updated from shop stock</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="hscroll">'+deal.map(miniCard).join('')+'</div>'+
- '<div class="sec"><div><h2>'+t('Nearby shops')+'</h2><div class="sub">Dhanmondi · Mohammadpur · Uttara · Mirpur</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="shops">'+shops.map(shopCard).join('')+'</div>'+
+ '<div class="sec"><div><h2>'+t('Deals of the day')+'</h2><div class="sub">Best local prices, updated from shop stock</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="hscroll">'+deal.map(miniCard).join('')+'</div>'+recentBlock+
+ '<div class="sec"><div><h2>'+t('Nearby shops')+'</h2><div class="sub">Dhanmondi · Mohammadpur · Uttara · Mirpur · Badda · Motijheel</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="shops">'+shops.map(shopCard).join('')+'</div>'+
  '<div class="sec"><div><h2>'+t('Popular right now')+'</h2><div class="sub">Highest rated by customers near you</div></div><button class="link" data-a="tab" data-v="shop">'+t('See all')+' →</button></div><div class="grid">'+pop.map(pcard).join('')+'</div>'+
  '<div class="cta"><div class="avs"><img src="'+IMG.pro1+'" alt=""><img src="'+IMG.pro2+'" alt=""><img src="'+IMG.pro3+'" alt=""><img src="'+IMG.pro4+'" alt=""></div><div class="grow"><h3>'+t('Home services near you')+'</h3><p>Book a verified plumber, electrician, AC technician or cleaner with upfront pricing and a 30-day service warranty.</p></div><button data-a="tab" data-v="services">'+t('Book a service')+' →</button></div>'+
  '<div class="trust">'+TRUST.map(function(x){return '<div><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+'</div>'+
@@ -825,50 +961,62 @@ function voucherCard(v){
 function vShop(){
  var list=allProducts().map(function(p){var full=prodStatic(p.k);return full.k?full:p});
  list=list.filter(function(p){return V.cat==='All'||p.c===V.cat});
- if(V.q){var q=V.q.toLowerCase();list=list.filter(function(p){return (p.n+' '+p.b+' '+p.c).toLowerCase().indexOf(q)>-1})}
- if(V.stockOnly)list=list.filter(function(p){return liveOffers(p.k).length>0});
+ if(V.q){var q=V.q.toLowerCase();list=list.filter(function(p){return (p.n+' '+(p.bn||'')+' '+p.b+' '+p.c).toLowerCase().indexOf(q)>-1})}
+ if(V.shopFocus&&S.shops[V.shopFocus])list=list.filter(function(p){return !!itemOf(V.shopFocus,p.k)});
+  if(V.stockOnly)list=list.filter(function(p){return liveOffers(p.k).length>0});
+  if(V.openOnly)list=list.filter(function(p){return liveOffers(p.k).some(function(o){return shopOpen(o.s)})});
  if(V.band!=='all'){list=list.filter(function(p){var mp=minPrice(p.k)||p.mrp;return V.band==='under500'?mp<500:V.band==='500-2000'?(mp>=500&&mp<2000):V.band==='2000-10000'?(mp>=2000&&mp<10000):mp>=10000})}
  if(V.sort==='priceLow')list.sort(function(a,b){return (minPrice(a.k)||1e9)-(minPrice(b.k)||1e9)});
  else if(V.sort==='priceHigh')list.sort(function(a,b){return (minPrice(b.k)||0)-(minPrice(a.k)||0)});
- else if(V.sort==='rating')list.sort(function(a,b){return b.rt-a.rt});
- else if(V.sort==='discount')list.sort(function(a,b){return discountOf(b)-discountOf(a)});
+  else if(V.sort==='rating')list.sort(function(a,b){return b.rt-a.rt});
+  else if(V.sort==='discount')list.sort(function(a,b){return discountOf(b)-discountOf(a)});
+  else if(V.sort==='nearby')list.sort(function(a,b){return minOffer(a.k,'km')-minOffer(b.k,'km')});
+  else if(V.sort==='fast')list.sort(function(a,b){return minOffer(a.k,'eta')-minOffer(b.k,'eta')});
  else list.sort(function(a,b){return b.rv-a.rv});
- var chips='<div class="chips"><button class="chip '+(V.cat==='All'?'on':'')+'" data-a="cat" data-v="All">'+t('All')+'</button>'+CATS.map(function(c){return '<button class="chip '+(V.cat===c.id?'on':'')+'" data-a="cat" data-v="'+c.id+'">'+c.ic+' '+esc(LANG==='bn'?c.bn:c.id)+'</button>'}).join('')+'</div>';
- var tool='<div class="toolrow"><select id="sortSel" aria-label="Sort"><option value="popular"'+(V.sort==='popular'?' selected':'')+'>Most popular</option><option value="priceLow"'+(V.sort==='priceLow'?' selected':'')+'>Price: low to high</option><option value="priceHigh"'+(V.sort==='priceHigh'?' selected':'')+'>Price: high to low</option><option value="rating"'+(V.sort==='rating'?' selected':'')+'>Top rated</option><option value="discount"'+(V.sort==='discount'?' selected':'')+'>Biggest discount</option></select><select id="bandSel" aria-label="Price range"><option value="all"'+(V.band==='all'?' selected':'')+'>Any price</option><option value="under500"'+(V.band==='under500'?' selected':'')+'>Under ৳500</option><option value="500-2000"'+(V.band==='500-2000'?' selected':'')+'>৳500 – ৳2,000</option><option value="2000-10000"'+(V.band==='2000-10000'?' selected':'')+'>৳2,000 – ৳10,000</option><option value="10000"'+(V.band==='10000'?' selected':'')+'>৳10,000+</option></select><label class="toggle"><input type="checkbox" id="stockChk" '+(V.stockOnly?'checked':'')+'> '+t('In stock only')+'</label></div>';
+  var chips='<div class="chips"><button class="chip '+(V.cat==='All'?'on':'')+'" data-a="cat" data-v="All">'+t('All')+'</button>'+CATS.map(function(c){return '<button class="chip '+(V.cat===c.id?'on':'')+'" data-a="cat" data-v="'+c.id+'">'+c.ic+' '+esc(LANG==='bn'?c.bn:c.id)+'</button>'}).join('')+'</div>';
+  var hist=(!V.q&&V.searches.length)?'<div class="searchhist">'+V.searches.map(function(s){return '<button data-a="searchq" data-v="'+esc(s)+'">🔎 '+esc(s)+'</button>'}).join('')+'</div>':'';
+ var tool='<div class="toolrow"><select id="sortSel" aria-label="Sort"><option value="popular"'+(V.sort==='popular'?' selected':'')+'>Most popular</option><option value="priceLow"'+(V.sort==='priceLow'?' selected':'')+'>Price: low to high</option><option value="priceHigh"'+(V.sort==='priceHigh'?' selected':'')+'>Price: high to low</option><option value="rating"'+(V.sort==='rating'?' selected':'')+'>Top rated</option><option value="discount"'+(V.sort==='discount'?' selected':'')+'>Biggest discount</option><option value="nearby"'+(V.sort==='nearby'?' selected':'')+'>Nearest shop</option><option value="fast"'+(V.sort==='fast'?' selected':'')+'>Fastest delivery</option></select><select id="bandSel" aria-label="Price range"><option value="all"'+(V.band==='all'?' selected':'')+'>Any price</option><option value="under500"'+(V.band==='under500'?' selected':'')+'>Under ৳500</option><option value="500-2000"'+(V.band==='500-2000'?' selected':'')+'>৳500 – ৳2,000</option><option value="2000-10000"'+(V.band==='2000-10000'?' selected':'')+'>৳2,000 – ৳10,000</option><option value="10000"'+(V.band==='10000'?' selected':'')+'>৳10,000+</option></select><label class="toggle"><input type="checkbox" id="stockChk" '+(V.stockOnly?'checked':'')+'> '+t('In stock only')+'</label><label class="toggle"><input type="checkbox" id="openChk" '+(V.openOnly?'checked':'')+'> Open now</label></div>';
  var focus=V.shopFocus&&S.shops[V.shopFocus]?'<div class="shopfocus"><img src="'+(IMG[S.shops[V.shopFocus].img]||IMG.hero1)+'" alt=""><div class="grow"><b>'+esc(S.shops[V.shopFocus].name)+'</b><small>Showing this shop’s prices · ★ '+S.shops[V.shopFocus].rt.toFixed(1)+' · '+S.shops[V.shopFocus].eta+' min</small></div><button data-a="clearfocus">Show all shops</button></div>':'';
- return '<h2 class="page">'+t('Shop')+'</h2>'+focus+chips+tool+
- (V.q?'<div class="resultline">Results for “'+esc(V.q)+'” · '+list.length+' items</div>':'<div class="resultline">'+list.length+' products · prices compared across '+Object.keys(S.shops).length+' shops</div>')+
- (list.length?'<div class="grid">'+list.map(pcard).join('')+'</div>':'<div class="empty"><span class="big">🔍</span><b>No products found</b>Try a different category or clear the filters.</div>');
+  return '<h2 class="page">'+t('Shop')+'</h2>'+focus+chips+hist+tool+
+  (V.q?'<div class="resultline">Results for “'+esc(V.q)+'” · '+list.length+' items</div>':focus?'<div class="resultline">'+list.length+' products at '+esc(S.shops[V.shopFocus].name)+'</div>':'<div class="resultline">'+list.length+' products · prices compared across '+Object.keys(S.shops).length+' shops</div>')+
+  (list.length?'<div class="grid">'+list.map(pcard).join('')+'</div>':'<div class="empty"><span class="big">🔍</span><b>No products found</b>Try a different category or clear the filters.<br><br><button data-a="resetfilters">Clear filters</button></div>');
 }
 function vSvc(){
+ var feat=PROS.slice(0,4).map(function(pr){return S.pros[pr.id]||pr}).filter(function(p){return p.svc&&p.svc.length});
  return '<h2 class="page">'+t('Home services')+'</h2>'+
  '<div class="hint" style="margin-bottom:12px">Verified local professionals · upfront prices · same-day slots. Parts are quoted separately before work begins.</div>'+
- '<div class="grid" style="grid-template-columns:1fr;margin-bottom:16px">'+PROS.slice(0,4).map(function(pr){var p=S.pros[pr.id]||pr;return '<div class="card row"><img src="'+(IMG[p.img]||IMG.pro1)+'" style="width:54px;height:54px;border-radius:13px;object-fit:cover" alt=""><div class="grow"><b style="font-size:13.5px">'+esc(p.name)+'</b><div class="tiny mute">'+esc(p.trade)+' · ★ '+p.rt.toFixed(1)+' · '+p.jobs+' jobs</div></div><button class="soft" data-a="book" data-r="'+p.id+'" data-i="0">From '+money(p.svc[0].price)+'</button></div>'}).join('')+'</div>'+
+ (feat.length?'<div class="grid" style="grid-template-columns:1fr;margin-bottom:16px">'+feat.map(function(p){return '<div class="card row"><img src="'+(IMG[p.img]||IMG.pro1)+'" style="width:54px;height:54px;border-radius:13px;object-fit:cover" alt=""><div class="grow"><b style="font-size:13.5px">'+esc(p.name)+'</b><div class="tiny mute">'+esc(p.trade)+' · ★ '+p.rt.toFixed(1)+' · '+p.jobs+' jobs</div></div><button class="soft" data-a="book" data-r="'+p.id+'" data-i="0">From '+money(p.svc[0].price)+'</button></div>'}).join('')+'</div>':'')+
  '<div class="prov-grid">'+PROS.map(function(pr){return providerCard(S.pros[pr.id]||pr)}).join('')+'</div>';
 }
 function vCart(){
  if(!S.cart.length)return '<h2 class="page">'+t('Your cart')+'</h2><div class="empty"><span class="big">🛒</span><b>Your cart is empty</b>Add products from nearby shops and compare prices before you buy.<br><br><button data-a="tab" data-v="shop">Browse products</button></div>';
  var c=calcCart(),p=profile();
- var groups=Object.keys(c.g).map(function(sid){var sh=S.shops[sid];if(!sh)return '';var lines=c.g[sid],sub=lines.reduce(function(a,l){var it=itemOf(sid,l.k);return a+(it?num(it.price)*l.q:0)},0);
-  return '<div class="card cartgroup"><div class="gh"><div class="grow"><b>'+esc(sh.name)+'</b><small>'+esc(sh.area)+' · '+sh.eta+' min · ★ '+sh.rt.toFixed(1)+'</small></div><span class="tag '+(sub>=1500?'ok':'')+'">'+(sub>=1500?'Free delivery':money(sh.fee)+' fee')+'</span></div>'+
-  lines.map(function(l){var it=itemOf(sid,l.k)||{price:0,stock:0},pp=prodStatic(l.k);return '<div class="cartitem"><img src="'+(IMG[byKey(l.k).img]||IMG.hero1)+'" alt=""><div class="grow"><div class="cn">'+esc(pp.n)+'</div><div class="cp">'+money(it.price)+'</div></div><div class="qty"><button data-a="qty" data-k="'+l.k+'" data-s="'+sid+'" data-v="-1">−</button><b>'+l.q+'</b><button data-a="qty" data-k="'+l.k+'" data-s="'+sid+'" data-v="1">+</button></div></div>'}).join('')+
-  '</div>'}).join('');
- var fields='<div class="card"><h3>Contact & '+(V.mode==='delivery'?'delivery address':'pickup details')+'</h3><label class="lab">Full name</label><input id="coName" value="'+esc(p.name||'')+'" placeholder="Your name"><label class="lab">Mobile number</label><input id="coPhone" value="'+esc(p.phone||'')+'" placeholder="01XXXXXXXXX" inputmode="tel"><div class="'+(V.mode==='delivery'?'':'hide')+'" id="addrWrap"><label class="lab">Delivery address</label><textarea id="coAddr" placeholder="House, road, area">'+esc(p.addr||'')+'</textarea></div>'+(V.mode==='pickup'?'<div class="hint" style="margin-top:8px">Pick up from the shop after you receive the “Ready” notification. Bring your order code.</div>':'')+'</div>';
+  var groups=Object.keys(c.g).map(function(sid){var sh=S.shops[sid];if(!sh)return '';var lines=c.g[sid],sub=lines.reduce(function(a,l){var it=itemOf(sid,l.k);return a+(it?num(it.price)*l.q:0)},0);
+   var freeShip=!sh.fee||sub>=1500;
+   var feeTag=V.mode==='pickup'?'<span class="tag ok">Pickup · no fee</span>':(freeShip?'<span class="tag ok">Free delivery</span>':'<span class="tag">'+money(sh.fee)+' fee</span>');
+   var prog=V.mode==='pickup'?'<div class="prog done"><div class="ptxt">🏪 Pickup selected — no delivery fee for this shop.</div></div>':
+    (freeShip?'<div class="prog done"><div class="bar"><i style="width:100%"></i></div><div class="ptxt">Free delivery unlocked for this shop.</div></div>':
+    '<div class="prog"><div class="bar"><i style="width:'+Math.min(100,Math.round(sub/1500*100))+'%"></i></div><div class="ptxt">Add '+money(1500-sub)+' more for free delivery from this shop</div></div>');
+   return '<div class="card cartgroup"><div class="gh"><div class="grow"><b>'+esc(sh.name)+'</b><small>'+esc(sh.area)+' · '+sh.eta+' min · ★ '+sh.rt.toFixed(1)+'</small></div>'+feeTag+'</div>'+
+   lines.map(function(l){var it=itemOf(sid,l.k)||{price:0,stock:0},pp=prodStatic(l.k);return '<div class="cartitem"><img src="'+(IMG[byKey(l.k).img]||IMG.hero1)+'" alt=""><div class="grow"><div class="cn">'+esc(nmOf(pp))+'</div><div class="cp">'+money(it.price)+'</div></div><div class="qty"><button data-a="qty" data-k="'+l.k+'" data-s="'+sid+'" data-v="-1">−</button><b>'+l.q+'</b><button data-a="qty" data-k="'+l.k+'" data-s="'+sid+'" data-v="1">+</button></div></div>'}).join('')+
+   prog+'</div>'}).join('');
+ var fields='<div class="card"><h3>Contact & '+(V.mode==='delivery'?'delivery address':'pickup details')+'</h3><label class="lab">Full name</label><input id="coName" value="'+esc(coVal('coName',p.name))+'" placeholder="Your name"><label class="lab">Mobile number</label><input id="coPhone" value="'+esc(coVal('coPhone',p.phone))+'" placeholder="01XXXXXXXXX" inputmode="tel"><div class="'+(V.mode==='delivery'?'':'hide')+'" id="addrWrap"><label class="lab">Delivery address</label><textarea id="coAddr" placeholder="House, road, area">'+esc(coVal('coAddr',p.addr))+'</textarea></div><label class="lab">'+(V.mode==='delivery'?'Delivery instructions':'Pickup note')+' (optional)</label><textarea id="coNote" placeholder="'+(V.mode==='delivery'?'Gate code, landmark or preferred time':'Anything the shop should know')+'">'+esc(coVal('coNote',''))+'</textarea>'+(V.mode==='pickup'?'<div class="hint" style="margin-top:8px">Pick up from the shop after you receive the “Ready” notification. Bring your order code.</div>':'')+'</div>';
  var checkout='<div class="card"><h3>Delivery method</h3><div class="seg" style="margin:8px 0"><button class="'+(V.mode==='delivery'?'on':'')+'" data-a="mode" data-v="delivery">🚚 '+t('Delivery')+'</button><button class="'+(V.mode==='pickup'?'on':'')+'" data-a="mode" data-v="pickup">🏪 '+t('Pickup')+'</button></div><h3 style="margin-top:12px">Payment</h3><div class="payrow">'+['Cash','bKash','Card'].map(function(pm){return '<button class="'+(V.pay===pm?'on':'')+'" data-a="pay" data-v="'+pm+'">'+pm+'</button>'}).join('')+'</div><div class="hint">Demo checkout — no real payment is taken. Orders are saved in this browser.</div></div>';
- var summary='<div class="summary"><div class="r"><span>Subtotal</span><b>'+money(c.sub)+'</b></div><div class="r"><span>Delivery</span><b>'+(V.mode==='pickup'?'Free pickup':c.fee?money(c.fee):'Free')+'</b></div>'+(c.disc?'<div class="r"><span>Voucher '+esc(c.v?c.v.id:'')+'</span><b>−'+money(c.disc)+'</b></div>':'')+'<div class="tot"><span>Total</span><span class="price">'+money(c.total)+'</span></div><div class="row" style="gap:6px;margin-top:10px"><input id="promoIn" placeholder="Promo code" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;padding:8px 10px"><button class="ghost" style="background:#fff;color:var(--navy);flex:none;padding:8px 12px;font-size:12px" data-a="applypromo">Apply</button></div><button style="width:100%;margin-top:10px;background:#fff;color:var(--navy)" data-a="placeorder">'+t('Place order')+' · '+money(c.total)+'</button></div>';
+ var summary='<div class="summary"><div class="r"><span>Subtotal</span><b>'+money(c.sub)+'</b></div><div class="r"><span>Delivery</span><b>'+(V.mode==='pickup'?'Free pickup':c.fee?money(c.fee):(c.free?'Free · '+esc(c.v?c.v.id:''):'Free'))+'</b></div>'+(c.disc?'<div class="r"><span>Voucher '+esc(c.v?c.v.id:'')+'</span><b>−'+money(c.disc)+'</b></div>':'')+'<div class="tot"><span>Total</span><span class="price">'+money(c.total)+'</span></div><div class="row" style="gap:6px;margin-top:10px"><input id="promoIn" placeholder="Promo code" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;padding:8px 10px"><button class="ghost" style="background:#fff;color:var(--navy);flex:none;padding:8px 12px;font-size:12px" data-a="applypromo">Apply</button></div><button style="width:100%;margin-top:10px;background:#fff;color:var(--navy)" data-a="placeorder">'+t('Place order')+' · '+money(c.total)+'</button></div>';
  return '<h2 class="page">'+t('Your cart')+' <span class="tag hi">'+cartCount()+' items</span></h2>'+groups+
  '<div class="sec" style="margin:16px 0 10px"><div><h2 style="font-size:17px">Checkout</h2><div class="sub">Order from '+Object.keys(c.g).length+' shop'+(Object.keys(c.g).length>1?'s':'')+' · pay on delivery or online</div></div></div>'+fields+checkout+summary;
 }
 function orderCard(o){
- var sh=S.shops[o.shop],acts='';
+ var sh=S.shops[o.shop]||null,acts='',eta='';
  if(isActive(o.st)){
   if(o.st==='New'||o.st==='Requested')acts+='<button class="danger" data-a="cancelorder" data-id="'+o.id+'">'+t('Cancel order')+'</button>';
   if(o.st==='New')acts+='<button class="ghost" data-a="advorder" data-id="'+o.id+'">Mark confirmed</button>';
   else if(o.st==='Confirmed')acts+='<button class="ghost" data-a="advorder" data-id="'+o.id+'">Mark ready</button>';
   else if(o.st==='Ready')acts+='<button class="ghost" data-a="advorder" data-id="'+o.id+'">Mark delivered</button>';
  }else if(o.st==='Delivered'||o.st==='Collected')acts+='<button class="ghost" data-a="reorder" data-id="'+o.id+'">'+t('Reorder')+'</button>';
- return '<div class="card ord"><div class="oh"><div><b>'+(o.mode==='pickup'?'Pickup':'Delivery')+' · '+esc(o.id)+'</b><div class="oinv">'+esc(sh?sh.name:'Shop')+' · '+fmtDate(o.ts)+', '+fmtTime(o.ts)+'</div></div>'+statusTag(o.st)+'</div>'+
- orderSteps(o)+'<div class="olist">'+orderLines(o)+'<div class="mute">'+esc(o.mode==='pickup'?'Pickup from '+sh.area:'Deliver to '+o.addr)+' · '+esc(o.pay)+'</div></div>'+
+ if(sh&&isActive(o.st)){if(o.mode==='pickup'&&o.st==='Ready')eta='<span class="eta">🏪 Ready for pickup</span>';else if(o.mode==='delivery')eta='<span class="eta">⏱ ETA ~'+sh.eta+' min</span>'}
+ return '<div class="card ord"><div class="oh"><div><b>'+(o.mode==='pickup'?'Pickup':'Delivery')+' · '+esc(o.id)+'</b><div class="oinv">'+esc(sh?sh.name:'Shop')+' · '+fmtDate(o.ts)+', '+fmtTime(o.ts)+'</div>'+eta+'</div>'+statusTag(o.st)+'</div>'+
+ orderSteps(o)+'<div class="olist">'+orderLines(o)+'<div class="mute">'+esc(o.mode==='pickup'?'Pickup from '+(sh?sh.area:'the shop'):'Deliver to '+o.addr)+' · '+esc(o.pay)+'</div>'+(o.note?'<div class="onote">📝 '+esc(o.note)+'</div>':'')+'</div>'+
  '<div class="ofoot"><span class="price">'+money(o.total)+'</span><div class="acts">'+(sh?'<button class="soft" data-a="shop" data-v="'+o.shop+'">'+t('View shop')+'</button>':'')+acts+'</div></div></div>';
 }
 function bookingCard(b){
@@ -884,9 +1032,9 @@ function bookingCard(b){
  '<div class="ofoot"><span class="price">'+money(b.fee)+'</span><div class="acts"><button class="soft" data-a="provider" data-v="'+b.pro+'">View provider</button>'+acts+'</div></div></div>';
 }
 function vOrders(){
- var orders=S.orders.slice().sort(function(a,b){return b.ts-a.ts}),bookings=S.bookings.slice().sort(function(a,b){return b.ts-a.ts});
+ var orders=myOrders().slice().sort(function(a,b){return b.ts-a.ts}),bookings=myBookings().slice().sort(function(a,b){return b.ts-a.ts});
  var act=orders.filter(function(o){return isActive(o.st)}).length,actb=bookings.filter(function(b){return isActive(b.st)}).length;
- var seg='<div class="orderseg"><button class="'+(V.ordersTab==='active'?'on':'')+'" data-a="orderstab" data-v="active">Active · '+(act+actb)+'</button><button class="'+(V.ordersTab==='past'?'on':'')+'" data-a="orderstab" data-v="past">Past</button></div>';
+ var seg='<div class="orderseg"><button class="'+(V.ordersTab==='active'?'on':'')+'" data-a="orderstab" data-v="active">'+t('Active')+' · '+(act+actb)+'</button><button class="'+(V.ordersTab==='past'?'on':'')+'" data-a="orderstab" data-v="past">'+t('Past')+'</button></div>';
  var ol=V.ordersTab==='active'?orders.filter(function(o){return isActive(o.st)}):orders.filter(function(o){return !isActive(o.st)});
  var bl=V.ordersTab==='active'?bookings.filter(function(b){return isActive(b.st)}):bookings.filter(function(b){return !isActive(b.st)});
  var head='<h2 class="page">'+t('My orders')+'</h2>'+seg;
@@ -899,14 +1047,14 @@ function vAcct(){
  var rl=role();
  return '<h2 class="page">'+t('Account')+'</h2>'+
  '<div class="acct-hero"><div class="av">'+esc(av)+'</div><div class="grow"><b>'+esc(nm)+'</b><small>'+(p.phone?esc(p.phone):'Add your name and mobile to check out faster')+'</small><div class="tiny" style="color:rgba(255,255,255,.6);margin-top:2px">ID '+esc(ME.uid)+'</div></div><button data-a="sheet" data-v="profile">Edit</button></div>'+
- '<div class="mrow" data-a="tab" data-v="orders" role="button" tabindex="0"><span class="mi">📦</span><span class="mt">'+t('My orders')+'<small>'+activeOrders(S.orders).length+' active orders · '+activeOrders(S.bookings).length+' bookings</small></span><span class="ch">›</span></div>'+
+ '<div class="mrow" data-a="tab" data-v="orders" role="button" tabindex="0"><span class="mi">📦</span><span class="mt">'+t('My orders')+'<small>'+activeOrders(myOrders()).length+' active orders · '+activeOrders(myBookings()).length+' bookings</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="sheet" data-v="favorites" role="button" tabindex="0"><span class="mi">♥</span><span class="mt">'+t('Favourites')+'<small>'+favs().length+' saved products</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="sheet" data-v="addresses" role="button" tabindex="0"><span class="mi">📍</span><span class="mt">'+t('Addresses')+'<small>'+((p.addresses&&p.addresses.length)||0)+' saved · '+(p.addr?esc(p.addr):'no default address')+'</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="sheet" data-v="vouchers" role="button" tabindex="0"><span class="mi">🎟️</span><span class="mt">'+t('Vouchers')+'<small>'+vouchersOf().length+' of '+VOUCHERS.length+' claimed</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="mystore" role="button" tabindex="0"><span class="mi">'+(rl==='shop'?'🏪':rl==='provider'?'🧰':'💼')+'</span><span class="mt">'+t('My business')+'<small>'+(rl==='shop'?'Shop dashboard · manage orders and stock':rl==='provider'?'Provider dashboard · manage bookings and services':'List your shop or offer services on কৈ পাই')+'</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="sheet" data-v="settings" role="button" tabindex="0"><span class="mi">⚙️</span><span class="mt">'+t('Settings')+'<small>Theme, language and demo data</small></span><span class="ch">›</span></div>'+
  '<div class="mrow" data-a="sheet" data-v="help" role="button" tabindex="0"><span class="mi">❓</span><span class="mt">'+t('Help & terms')+'<small>How ordering, delivery and returns work</small></span><span class="ch">›</span></div>'+
- '<div class="mrow" data-a="sheet" data-v="about" role="button" tabindex="0"><span class="mi">ℹ️</span><span class="mt">About কৈ পাই<small>A hyperlocal marketplace concept for Dhaka</small></span><span class="ch">›</span></div>';
+ '<div class="mrow" data-a="sheet" data-v="about" role="button" tabindex="0"><span class="mi">ℹ️</span><span class="mt">'+t('About')+' কৈ পাই<small>A hyperlocal marketplace concept for Dhaka</small></span><span class="ch">›</span></div>';
 }
 function vBiz(){
  return role()==='provider'?vBizPro():vBizShop();
@@ -928,7 +1076,7 @@ function vBizShop(){
   return '<div class="card ord"><div class="oh"><div><b>'+esc(o.id)+'</b><div class="oinv">'+esc(o.name)+' · '+esc(o.phone)+' · '+fmtTime(o.ts)+'</div></div>'+statusTag(o.st)+'</div><div class="olist">'+orderLines(o)+'<div class="mute">'+(o.mode==='pickup'?'Pickup':'To: '+esc(o.addr||'—'))+' · '+esc(o.pay)+'</div></div><div class="ofoot"><span class="price">'+money(o.total)+'</span><div class="acts"><button class="ghost" data-a="advorder" data-id="'+o.id+'">'+nx+'</button><button class="danger" data-a="cancelorder" data-id="'+o.id+'">Cancel</button></div></div></div>'
  }).join(''):'<div class="card center mute" style="padding:22px">No active orders right now. New orders from customers will appear here.</div>';
  var inv='<div class="card"><div class="row sp"><h3>Inventory & pricing</h3><span class="tag">'+keys.length+' items</span></div><div class="tiny mute" style="margin-bottom:6px">Edit price and stock inline. Customers see the lowest nearby price.</div>'+
- keys.map(function(k){var p=byKey(k);return '<div class="inv"><div class="im"><img src="'+imgFor(p)+'" alt=""><div class="nm">'+esc(p.n)+'</div></div><input type="number" min="0" step="5" value="'+Math.round(num(stock[k].price))+'" data-a="price" data-k="'+k+'" aria-label="Price for '+esc(p.n)+'"><input type="number" min="0" step="1" value="'+Math.round(num(stock[k].stock))+'" data-a="stock" data-k="'+k+'" aria-label="Stock for '+esc(p.n)+'"></div>'}).join('')+
+ keys.map(function(k){var p=byKey(k);return '<div class="inv"><div class="im"><img src="'+imgFor(p)+'" alt=""><div class="nm">'+esc(p.n)+'</div></div><input type="number" min="0" step="5" value="'+Math.round(num(stock[k].price))+'" data-a="price" data-k="'+k+'" aria-label="Price for '+esc(p.n)+'"><input type="number" min="0" step="1" value="'+Math.round(num(stock[k].stock))+'" data-a="stock" data-k="'+k+'" aria-label="Stock for '+esc(p.n)+'"><button class="del" data-a="delinv" data-k="'+k+'" aria-label="Remove '+esc(p.n)+' from inventory">✕</button></div>'}).join('')+
  '<div class="row" style="margin-top:12px;gap:6px;flex-wrap:wrap"><select id="addSel" style="flex:1;min-width:150px">'+missing.map(function(p){return '<option value="'+p.k+'">'+esc(p.n)+'</option>'}).join('')+'</select><button data-a="addinv" style="flex:none">Add item</button><button class="ghost" data-a="bulkadd" style="flex:none" '+(missing.length?'':'disabled')+'>Bulk add all</button></div></div>';
  var cfg='<div class="card"><h3>Shop settings</h3><div class="row" style="gap:8px;margin-top:6px"><div class="grow"><label class="lab">Delivery fee (৳)</label><input id="bizFee" type="number" min="0" step="10" value="'+Math.round(sh.fee)+'"></div><div class="grow"><label class="lab">Prep time (min)</label><input id="bizEta" type="number" min="5" step="5" value="'+Math.round(sh.eta)+'"></div></div><label class="lab">Area</label><input id="bizArea" value="'+esc(sh.area)+'"><button style="margin-top:10px" data-a="shopsave">Save settings</button></div>';
  return bizHeader('🏪 '+t('Shop owner dashboard'),esc(sh.name)+' · '+esc(sh.area))+
@@ -959,16 +1107,17 @@ function sheetWrap(title,body,cls){
  return '<div class="sheet '+(cls||'')+'"><div class="backdrop" data-a="closesheet"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"><div class="ph"><b id="sheetTitle">'+title+'</b><button class="x" data-a="closesheet" aria-label="Close">✕</button></div><div class="pb">'+body+'</div></div></div>';
 }
 function renderSheet(){
- var root=$('sheetRoot');if(!V.sheet){root.innerHTML='';document.body.classList.remove('locked');if(sheetReturnFocus&&sheetReturnFocus.isConnected)sheetReturnFocus.focus();sheetReturnFocus=null;return}
+ var root=$('sheetRoot');if(!V.sheet){root.innerHTML='';document.body.classList.remove('locked');if(sheetReturnFocus){if(sheetReturnFocus.isConnected)sheetReturnFocus.focus();else{var nb=document.querySelector('#nav button.on');if(nb)nb.focus()}}sheetReturnFocus=null;return}
  var s=V.sheet,html='';
  if(s.type==='product')html=sheetProduct(s.k);
+ else if(s.type==='compare')html=sheetCompare();
  else if(s.type==='shop')html=sheetShop(s.id);
  else if(s.type==='provider')html=sheetProvider(s.id);
  else if(s.type==='booking')html=sheetBooking();
  else if(s.type==='notifications')html=sheetNotifications();
  else if(s.type==='profile')html=sheetProfile();
  else if(s.type==='addresses')html=sheetAddresses();
- else if(s.type==='vouchers')html='<h3 style="margin-bottom:4px">'+t('Vouchers')+'</h3><div class="tiny mute" style="margin-bottom:12px">Claim a voucher, then apply it automatically at checkout when your order qualifies.</div>'+VOUCHERS.map(function(v){var has=vouchersOf().indexOf(v.id)>-1;return '<div class="card" style="border-style:dashed"><div class="row sp"><span class="tag hi">'+v.id+'</span><button class="'+(has?'ghost':'soft')+'" data-a="claimv" data-id="'+v.id+'" '+(has?'disabled':'')+'>'+(has?t('Claimed'):t('Claim'))+'</button></div><div style="font:800 22px Archivo;margin:8px 0 2px">'+(v.ship?'FREE DELIVERY':money(v.off)+' OFF')+'</div><div class="small mute">'+esc(v.label)+' · minimum spend '+money(v.min)+'</div></div>'}).join('')+'<div class="hint">Vouchers are demo only and are stored in this browser.</div>';
+ else if(s.type==='vouchers')html=sheetWrap(t('Vouchers'),'<div class="tiny mute" style="margin-bottom:12px">Claim a voucher, then apply it automatically at checkout when your order qualifies.</div>'+VOUCHERS.map(function(v){var has=vouchersOf().indexOf(v.id)>-1;return '<div class="card" style="border-style:dashed"><div class="row sp"><span class="tag hi">'+v.id+'</span><button class="'+(has?'ghost':'soft')+'" data-a="claimv" data-id="'+v.id+'" '+(has?'disabled':'')+'>'+(has?t('Claimed'):t('Claim'))+'</button></div><div style="font:800 22px Archivo;margin:8px 0 2px">'+(v.ship?'FREE DELIVERY':money(v.off)+' OFF')+'</div><div class="small mute">'+esc(v.label)+' · minimum spend '+money(v.min)+'</div><button class="ghost" style="margin-top:8px;width:100%;padding:6px;font-size:11px" data-a="copyv" data-id="'+v.id+'">Copy code</button></div>'}).join('')+'<div class="hint">Vouchers are demo only and are stored in this browser.</div>');
  else if(s.type==='favorites')html=sheetFavorites();
  else if(s.type==='settings')html=sheetSettings();
  else if(s.type==='help')html=sheetHelp();
@@ -978,14 +1127,15 @@ function renderSheet(){
  root.innerHTML=html||'';document.body.classList.add('locked');
 }
 function sheetProduct(k){
- var p=prodStatic(k),o=offers(k),live=o.filter(function(x){return x.stock>0}),mp=live.length?live[0].price:null,d=discountOf(p),isFav=favs().indexOf(k)>-1;
+ var p=prodStatic(k),pn=nmOf(p),o=offers(k),live=o.filter(function(x){return x.stock>0}),mp=live.length?live[0].price:null,d=discountOf(p),isFav=favs().indexOf(k)>-1,isCmp=cmpHas(k);
  var specs=Object.keys(p.sp||{}).map(function(x){return '<div><span>'+esc(x)+'</span><b>'+esc(p.sp[x])+'</b></div>'}).join('');
  var off=o.map(function(x){return '<div class="offer"><div class="oi"><b>'+esc(x.s.name)+'</b><small>'+esc(x.s.area)+' · '+x.s.eta+' min · '+(x.stock>0?'<span style="color:var(--ok)">In stock · '+x.stock+'</span>':'<span style="color:var(--bad)">Out of stock</span>')+'</small></div><div class="op"><span class="price">'+money(x.price)+'</span><small>'+(x.s.fee?money(x.s.fee)+' delivery':'Free delivery')+'</small></div><button data-a="add" data-k="'+k+'" data-s="'+x.id+'" '+(x.stock>0?'':'disabled')+'>'+t('Add')+'</button></div>'}).join('');
  var rev=reviewsFor(p).map(function(r){return '<div class="review"><div class="rh"><span class="rav">'+esc(r.name.charAt(0))+'</span><b>'+esc(r.name)+'</b><span class="rs">'+'★★★★★'.slice(0,r.r)+'</span><span class="tiny mute">'+r.when+'</span></div><p>'+esc(r.text)+'</p></div>'}).join('');
  return sheetWrap('Product details',
- '<div class="pd"><div class="pd-hero"><img src="'+imgFor(p)+'" alt="'+esc(p.n)+'">'+(d>0?'<span class="off">-'+d+'%</span>':'')+'<button class="fav '+(isFav?'on':'')+'" data-a="fav" data-k="'+k+'" aria-label="'+(isFav?'Remove ':'Add ')+esc(p.n)+(isFav?' from favourites':' to favourites')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'♥':'♡')+'</button></div>'+
- '<div class="brandline">'+esc(p.b)+' · '+esc(p.c)+'</div><h3>'+esc(p.n)+'</h3><div class="ratingline"><span>★ <b>'+p.rt.toFixed(1)+'</b> ('+p.rv+' reviews)</span><span>·</span><span>'+live.length+' shop'+(live.length===1?'':'s')+' nearby</span></div>'+
- '<div class="priceline"><span class="price">'+(mp?money(mp):'—')+'</span>'+(p.mrp>mp?'<s>'+money(p.mrp)+'</s><span class="off2">Save '+money(p.mrp-mp)+'</span>':'')+'</div>'+
+ '<div class="pd"><div class="pd-hero"><img src="'+imgFor(p)+'" alt="'+esc(pn)+'">'+(d>0?'<span class="off">-'+d+'%</span>':'')+'<button class="fav '+(isFav?'on':'')+'" data-a="fav" data-k="'+k+'" aria-label="'+(isFav?'Remove ':'Add ')+esc(pn)+(isFav?' from favourites':' to favourites')+'" aria-pressed="'+(isFav?'true':'false')+'">'+(isFav?'♥':'♡')+'</button></div>'+
+ '<div class="brandline">'+esc(p.b)+' · '+esc(p.c)+(p.tag?' · '+esc(p.tag):'')+'</div><h3>'+esc(pn)+'</h3><div class="ratingline"><span>★ <b>'+p.rt.toFixed(1)+'</b> ('+p.rv+' reviews)</span><span>·</span><span>'+live.length+' shop'+(live.length===1?'':'s')+' nearby</span></div>'+
+  '<div class="priceline"><span class="price">'+(mp?money(mp):'—')+'</span>'+(mp&&p.mrp>mp?'<s>'+money(p.mrp)+'</s><span class="off2">Save '+money(p.mrp-mp)+'</span>':'')+'</div>'+
+  '<div class="pd-actions"><button class="'+(isCmp?'':'ghost')+'" data-a="compare" data-k="'+k+'" aria-pressed="'+(isCmp?'true':'false')+'">'+(isCmp?'✓ In compare · remove':'⇄ Add to compare')+'</button></div>'+
  '<p class="mute" style="margin:6px 0 2px">'+esc(p.d)+'</p>'+
  '<div class="specs">'+specs+'</div>'+
  '<div class="offers"><h3 style="font-size:15px">Compare '+o.length+' nearby shops</h3><div class="tiny mute">Prices include shop pricing. Delivery is calculated at checkout.</div>'+off+'</div>'+
@@ -995,11 +1145,12 @@ function sheetProduct(k){
 function sheetShop(id){
  var sh=S.shops[id];if(!sh)return sheetWrap('Shop','<div class="empty">Shop not found.</div>');
  var keys=Object.keys(sh.items);
- var list=keys.map(function(k){var it=sh.items[k],p=byKey(k);return '<div class="offer"><div class="oi"><b>'+esc(p.n)+'</b><small>'+(it.stock>0?'In stock · '+it.stock:'Out of stock')+' · '+esc(p.b)+'</small></div><div class="op"><span class="price">'+money(it.price)+'</span></div><button data-a="add" data-k="'+k+'" data-s="'+id+'" '+(it.stock>0?'':'disabled')+'>'+t('Add')+'</button></div>'}).join('');
+ var list=keys.map(function(k){var it=sh.items[k],p=byKey(k);return '<div class="offer"><div class="oi"><b>'+esc(nmOf(p))+'</b><small>'+(it.stock>0?'In stock · '+it.stock:'Out of stock')+' · '+esc(p.b)+'</small></div><div class="op"><span class="price">'+money(it.price)+'</span></div><button data-a="add" data-k="'+k+'" data-s="'+id+'" '+(it.stock>0?'':'disabled')+'>'+t('Add')+'</button></div>'}).join('');
  return sheetWrap(esc(sh.name),'<div class="shopfocus" style="margin-bottom:12px"><img src="'+(IMG[sh.img]||IMG.hero1)+'" alt=""><div class="grow"><b>'+esc(sh.name)+'</b><small>'+esc(sh.area)+' · ★ '+sh.rt.toFixed(1)+' ('+sh.rv+') · '+sh.eta+' min</small><small>'+(sh.fee?money(sh.fee)+' delivery · free over '+money(1500):'Free delivery')+'</small></div></div><div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap"><span class="tag '+(shopOpen(sh)?'ok':'bad')+'">'+(shopOpen(sh)?'Open now':'Closed')+'</span>'+sh.cats.map(function(c){return '<span class="tag">'+esc(c)+'</span>'}).join('')+'</div><h3 style="font-size:15px;margin-bottom:2px">'+keys.length+' products</h3><div class="tiny mute">Prices set by this shop. Compare with other shops from the product page.</div><div class="offers">'+list+'</div><button class="ghost" style="width:100%;margin-top:12px" data-a="shopcat" data-v="'+id+'">Show all products from this shop</button>');
 }
 function sheetProvider(id){
  var pr=S.pros[id]||PROS.filter(function(x){return x.id===id})[0];if(!pr)return sheetWrap('Provider','<div class="empty">Provider not found.</div>');
+ if(!pr.svc||!pr.svc.length)return sheetWrap(esc(pr.name),'<div class="empty"><span class="big">🧰</span><b>No services listed</b>This provider has not published any services yet.<br><br><button data-a="closesheet">Close</button></div>');
  return sheetWrap(esc(pr.name),'<div class="prov" style="border:0;box-shadow:none"><div class="topline" style="padding:0 0 12px"><img src="'+(IMG[pr.img]||IMG.pro1)+'" alt=""><div class="grow"><div class="pn">'+esc(pr.name)+(pr.verified?'<span class="ver">✔</span>':'')+'</div><div class="pmeta"><span class="now"><i></i>'+esc(pr.trade)+'</span><span>★ <b>'+pr.rt.toFixed(1)+'</b> ('+pr.jobs+' jobs)</span></div><div class="pmeta"><span>📍 '+esc(pr.area)+'</span><span>'+esc(pr.phone)+'</span></div></div></div><p class="mute" style="margin:0 0 10px">'+esc(pr.about)+'</p>'+
  '<div class="svc">'+pr.svc.map(function(s,i){return '<div class="svcrow" style="padding:9px 0;border-top:1px solid var(--line2)"><div class="sn">'+esc(s.n)+'<small>'+esc(s.dur)+'</small></div><div class="sp2">'+money(s.price)+'</div><button data-a="book" data-r="'+pr.id+'" data-i="'+i+'">'+t('Book')+'</button></div>'}).join('')+'</div>'+
  '<div class="brand-strip" style="margin-top:10px"><span class="tag ok">✔ Verified ID</span><span class="tag">30-day service warranty</span><span class="tag">Upfront pricing</span></div><button style="width:100%;margin-top:12px" data-a="book" data-r="'+pr.id+'" data-i="0">'+t('Book now')+'</button></div>');
@@ -1007,7 +1158,8 @@ function sheetProvider(id){
 function slotList(){return ['9–11 AM','11–1 PM','3–5 PM','5–7 PM']}
 function dayList(){var out=['Today','Tomorrow'];for(var i=2;i<6;i++){var d=new Date();d.setDate(d.getDate()+i);out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}))}return out}
 function sheetBooking(){
- var b=V.bk||{},pr=S.pros[b.r]||PROS[0],idx=b.i||0,svc=pr.svc[idx]||pr.svc[0],p=profile();
+ var b=V.bk||{},pr=S.pros[b.r]||PROS[0],idx=b.i||0,svc=pr.svc&&pr.svc[idx]?pr.svc[idx]:pr.svc?pr.svc[0]:null,p=profile();
+ if(!svc)return sheetWrap('Book', '<div class="empty"><span class="big">🧰</span><b>No services available</b>This provider has not published any services yet.<br><br><button data-a="closesheet">Close</button></div>');
  b.name=b.name!=null?b.name:(p.name||'');b.phone=b.phone!=null?b.phone:(p.phone||'');b.addr=b.addr!=null?b.addr:(p.addr||'');b.day=b.day||'Tomorrow';b.slot=b.slot||'3–5 PM';
  V.bk=b;
  return sheetWrap('Book '+esc(pr.name),
@@ -1019,14 +1171,40 @@ function sheetBooking(){
  '<div class="summary" style="margin-top:12px"><div class="r"><span>'+esc(svc.n)+'</span><b>'+money(svc.price)+'</b></div><div class="r"><span>Visit fee</span><b>Included</b></div><div class="tot"><span>Total</span><span class="price">'+money(svc.price)+'</span></div></div>'+
  '<button style="width:100%;margin-top:10px" data-a="bookconfirm">'+t('Book now')+' · '+money(svc.price)+'</button><div class="tiny mute center" style="margin-top:8px">Demo booking — the provider will confirm the slot. No payment is taken now.</div>');
 }
+function inboxCount(){
+ var rl=role(),sh=rl==='shop'?bizShop():null,pr=rl==='provider'?bizPro():null;
+ if(sh)return S.orders.filter(function(o){return o.shop===sh.id&&(o.st==='New'||o.st==='Confirmed')}).length;
+ if(pr)return S.bookings.filter(function(b){return b.pro===pr.id&&(b.st==='Requested'||b.st==='Confirmed')}).length;
+ return activeOrders(myOrders()).length+activeOrders(myBookings()).length;
+}
 function sheetNotifications(){
- var out=[];
- S.orders.forEach(function(o){if(o.st==='New')out.push(['📦','New order '+o.id,'A customer placed an order with your shop.','Just now']);else if(o.st==='Ready')out.push(['✅','Order '+o.id+' is ready','Pick up or expect delivery soon.',fmtDate(o.ts)])});
- S.bookings.forEach(function(b){if(b.st==='Requested')out.push(['🧰','Booking request',b.name+' requested '+b.svc+'.','Just now']) });
- var html='<div class="notif"><span class="nic">🎟️</span><div><b>Voucher unlocked</b><p>WELCOME100 gives ৳100 off orders over ৳500.</p><small>Welcome</small></div></div>'+
- '<div class="notif"><span class="nic">🚚</span><div><b>Free delivery over ৳1,500</b><p>Each neighbourhood shop applies its own free-delivery threshold.</p><small>Tip</small></div></div>'+
- out.map(function(n){return '<div class="notif"><span class="nic">'+n[0]+'</span><div><b>'+esc(n[1])+'</b><p>'+esc(n[2])+'</p><small>'+esc(n[3])+'</small></div></div>'}).join('');
- return sheetWrap(t('Account'),'<h3>Notifications</h3><div class="tiny mute" style="margin-bottom:8px">Order and booking updates from the demo marketplace.</div>'+html+'<button class="ghost" style="width:100%;margin-top:10px" data-a="tab" data-v="orders">Open orders</button>');
+ var out=[],rl=role(),shScope=rl==='shop'?bizShop():null,proScope=rl==='provider'?bizPro():null,sub='';
+ if(shScope){
+  sub='Orders and stock alerts for '+shScope.name+'.';
+  S.orders.forEach(function(o){if(o.shop!==shScope.id)return;
+   if(o.st==='New')out.push(['📦','New order '+o.id,o.name+' ordered '+money(o.total)+' · '+(o.mode==='pickup'?'pickup':'delivery')+'.','Just now']);
+   else if(o.st==='Confirmed')out.push(['🛍️','Order '+o.id+' confirmed','Pack it and mark the order ready when it is handed over.','Active']) });
+  var low=Object.keys(shScope.items||{}).filter(function(k){return num(shScope.items[k].stock)<=3}).slice(0,3);
+  low.forEach(function(k){out.push(['⚠️','Low stock · '+nmOf(byKey(k)),'Only '+num(shScope.items[k].stock)+' left. Update inventory to avoid missed sales.','Inventory']) });
+ }else if(proScope){
+  sub='Bookings and visit updates for '+proScope.name+'.';
+  S.bookings.forEach(function(b){if(b.pro!==proScope.id)return;
+   if(b.st==='Requested')out.push(['🧰','Booking request',b.name+' requested '+b.svc+' for '+(b.when||b.day||'a visit')+'.','Just now']);
+   else if(b.st==='Confirmed')out.push(['📅','Visit confirmed',b.name+' · '+b.svc+' · '+(b.when||''),'Upcoming']) });
+ }else{
+  sub='Order and booking updates from the marketplace.';
+  myOrders().forEach(function(o){
+   if(o.st==='New')out.push(['📦','Order placed · '+o.id,'We sent it to the shop. You can cancel until it is confirmed.',fmtDate(o.ts)]);
+   else if(o.st==='Confirmed')out.push(['✅','Order confirmed · '+o.id,'The shop is preparing your '+(o.mode==='pickup'?'pickup':'delivery')+'.',fmtDate(o.ts)]);
+   else if(o.st==='Ready')out.push(['🛍️','Order ready · '+o.id,o.mode==='pickup'?'Ready to collect from the shop.':'Packed and out for delivery soon.',fmtDate(o.ts)]) });
+  myBookings().forEach(function(b){
+   if(b.st==='Confirmed')out.push(['📅','Visit confirmed',b.svc+' on '+b.when+'.','Upcoming']);
+   else if(b.st==='On the way')out.push(['🧑‍🔧','Provider on the way',b.name+', your '+b.svc+' visit is starting soon.','Today']) });
+  out.push(['🎟️','Voucher unlocked','WELCOME100 gives ৳100 off orders over ৳500. Claim it from Account → Vouchers.','Welcome']);
+  out.push(['🚚','Free delivery over ৳1,500','Each neighbourhood shop applies its own free-delivery threshold.','Tip']);
+ }
+ var html=out.length?out.map(function(n){return '<div class="notif"><span class="nic">'+n[0]+'</span><div><b>'+esc(n[1])+'</b><p>'+esc(n[2])+'</p><small>'+esc(n[3])+'</small></div></div>'}).join(''):'<div class="empty" style="margin-bottom:10px"><b>You are all caught up</b>New orders, bookings and updates will appear here.</div>';
+ return sheetWrap('Notifications','<div class="tiny mute" style="margin-bottom:10px">'+esc(sub)+'</div>'+html+'<button class="ghost" style="width:100%;margin-top:10px" data-a="tab" data-v="'+(shScope||proScope?'biz':'orders')+'">'+(shScope||proScope?'Open dashboard':'Open orders')+'</button>');
 }
 function sheetProfile(){
  var p=profile();
@@ -1040,7 +1218,7 @@ function sheetAddresses(){
 function sheetFavorites(){
  var fs=favs();
  if(!fs.length)return sheetWrap('Favourites','<div class="empty"><span class="big">♡</span><b>No favourites yet</b>Tap the heart on any product to save it here.<br><br><button data-a="tab" data-v="shop">Browse products</button></div>');
- return sheetWrap('Favourites',fs.map(function(k){var p=byKey(k),mp=minPrice(k);return '<div class="favrow"><img src="'+imgFor(p)+'" alt=""><div class="fn">'+esc(p.n)+'<div class="tiny mute">'+(mp?'from '+money(mp):'Out of stock')+'</div></div><button class="soft" data-a="product" data-k="'+k+'">View</button><button class="danger" style="padding:6px 8px" data-a="fav" data-k="'+k+'">♥</button></div>'}).join(''));
+ return sheetWrap('Favourites',fs.map(function(k){var p=byKey(k),mp=minPrice(k);return '<div class="favrow"><img src="'+imgFor(p)+'" alt=""><div class="fn">'+esc(nmOf(p))+'<div class="tiny mute">'+(mp?'from '+money(mp):'Out of stock')+'</div></div><button class="soft" data-a="product" data-k="'+k+'">View</button><button class="danger" style="padding:6px 8px" data-a="fav" data-k="'+k+'">♥</button></div>'}).join(''));
 }
 function sheetSettings(){
  return sheetWrap('Settings','<h3>Theme</h3><div class="tiny mute" style="margin-bottom:6px">Pick a palette for the demo app.</div><div class="row" style="gap:6px;flex-wrap:wrap">'+[['light','Light'],['dark','Dark'],['forest','Forest'],['midnight','Midnight']].map(function(x){return '<button class="'+(THEME===x[0]?'':'ghost')+'" data-a="theme" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><h3 style="margin-top:16px">Language</h3><div class="row" style="gap:6px"><button class="'+(LANG==='en'?'':'ghost')+'" data-a="lang" data-v="en">English</button><button class="'+(LANG==='bn'?'':'ghost')+'" data-a="lang" data-v="bn">বাংলা</button></div><h3 style="margin-top:16px">Demo data</h3><p class="tiny mute">Orders, bookings, favourites and profile edits are stored in this browser only. Reset to restore the demo shops and remove your changes.</p><button class="danger" style="width:100%" data-a="resetdemo">Reset demo data</button>');
@@ -1049,7 +1227,7 @@ function sheetHelp(){
  return sheetWrap('Help & terms','<h3>How ordering works</h3><p class="small mute">Choose a product, compare prices across nearby shops, and add the best offer to your cart. Delivery is calculated per shop, and orders over ৳1,500 from a shop get free delivery from that shop.</p><h3 style="margin-top:12px">Delivery & pickup</h3><p class="small mute">Choose delivery to your saved address or pick up from the shop. Track status from Orders. Demo deliveries are simulated; no rider is dispatched.</p><h3 style="margin-top:12px">Returns</h3><p class="small mute">Unused products in original packaging can be returned within 7 days. Services can be rebooked if you are not satisfied; a 30-day workmanship warranty applies.</p><h3 style="margin-top:12px">Payments</h3><p class="small mute">Cash, bKash and card options are shown for demonstration only. No payment is processed and no credentials are collected.</p><h3 style="margin-top:12px">Contact</h3><p class="small mute">Demo support: support@koipai.example · 09600 000 000 (illustrative).</p>');
 }
 function sheetAbout(){
- return sheetWrap('About কৈ পাই','<div class="cta" style="margin-top:0"><h3>Local shops, fair prices, trusted hands.</h3><p>কৈ পাই (Koi Pai) is a hyperlocal marketplace concept for Dhaka. It helps neighbours compare prices from nearby shops and book verified home-service professionals.</p></div><div class="trust" style="margin-top:12px">'+TRUST.map(function(x){return '<div><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+'</div><h3 style="margin-top:14px">This demo includes</h3><p class="small mute">8 shops · 50 products · 8 service providers · price comparison · cart with per-shop delivery · vouchers · order tracking · bookings · shop and provider dashboards · themes and language.</p><p class="tiny mute">Sample photography, prices, stock, ratings and reviews are illustrative. Built as a self-contained offline-friendly demo.</p>');
+ return sheetWrap('About কৈ পাই','<div class="cta" style="margin-top:0"><h3>Local shops, fair prices, trusted hands.</h3><p>কৈ পাই (Koi Pai) is a hyperlocal marketplace concept for Dhaka. It helps neighbours compare prices from nearby shops and book verified home-service professionals.</p></div><div class="trust" style="margin-top:12px">'+TRUST.map(function(x){return '<div><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+'</div><h3 style="margin-top:14px">This demo includes</h3><p class="small mute">'+Object.keys(S.shops).length+' shops · '+P.length+' products · '+Object.keys(S.pros).length+' service providers · side-by-side comparison · recently viewed · cart with per-shop delivery · vouchers · order tracking · bookings · shop and provider dashboards · themes and language.</p><p class="tiny mute">Sample photography, prices, stock, ratings and reviews are illustrative. Built as a self-contained offline-friendly demo.</p>');
 }
 function sheetJoin(){
  return sheetWrap('My business','<h3>Grow with কৈ পাই</h3><p class="small mute">List your shop or offer home services to nearby customers. This demo lets you preview both dashboards with sample data.</p><button style="width:100%;margin-bottom:8px" data-a="demo" data-v="shop">🏪 Preview shop dashboard</button><button class="ghost" style="width:100%" data-a="demo" data-v="provider">🧰 Preview provider dashboard</button>');
@@ -1062,13 +1240,14 @@ function applyTheme(name){
 function setLang(l){LANG=l;document.documentElement.lang=l==='bn'?'bn':'en';try{localStorage.setItem('koipai.lang',l)}catch(e){}var b=$('langBtn');if(b)b.textContent=l==='bn'?'EN':'বাং';render(true)}
 function openSheet(s){
  if(!V.sheet)sheetReturnFocus=document.activeElement;
+ if(s&&s.type==='product'&&s.k)recentPush(s.k);
  V.sheet=s;renderSheet();
  var close=document.querySelector('#sheetRoot [role="dialog"] [data-a="closesheet"]');
  if(close)close.focus();
 }
 function closeSheet(){V.sheet=null;renderSheet()}
 function updateChrome(){
- var cart=cartCount(),active=activeOrders(S.orders).length+activeOrders(S.bookings).length;
+ var cart=cartCount(),active=inboxCount();
  var cb=$('cartBadge');if(cb)cb.textContent=cart||'';
  var nb=$('notifBadge');if(nb)nb.textContent=active||'';
  var lb=$('langBtn');if(lb)lb.textContent=LANG==='bn'?'EN':'বাং';
@@ -1079,17 +1258,17 @@ function updateChrome(){
 }
 function renderNav(){
  var items=[['home','🏠',t('Home')],['shop','🛍️',t('Shop')],['services','🧰',t('Services')],['orders','📦',t('Orders')],['account','👤',t('Account')]];
- var badges={orders:activeOrders(S.orders).length+activeOrders(S.bookings).length};
+ var badges={orders:activeOrders(myOrders()).length+activeOrders(myBookings()).length};
  $('nav').innerHTML=items.map(function(x){return '<button class="'+(V.tab===x[0]?'on':'')+'"'+(V.tab===x[0]?' aria-current="page"':'')+' data-a="tab" data-v="'+x[0]+'"><span class="ni" aria-hidden="true">'+x[1]+'</span>'+x[2]+'<b>'+(badges[x[0]]||'')+'</b></button>'}).join('');
 }
 function render(keepScroll){
  var app=$('app');
  app.innerHTML=V.tab==='home'?vHome():V.tab==='shop'?vShop():V.tab==='services'?vSvc():V.tab==='cart'?vCart():V.tab==='orders'?vOrders():V.tab==='biz'?vBiz():vAcct();
- updateChrome();renderNav();renderSheet();saveView();
+ updateChrome();renderNav();renderCompareBar();renderSheet();saveView();
  if(!keepScroll)window.scrollTo(0,0);
 }
 function searchGo(){
- V.q=val('q');V.cat='All';V.tab='shop';V.sheet=null;render();
+ V.q=val('q');V.cat='All';V.tab='shop';V.sheet=null;logSearch(V.q);render();
 }
 function cartError(){
  if(!S.cart.length)return 'Your cart is empty';
@@ -1103,10 +1282,11 @@ function cartError(){
  return '';
 }
 function placeOrder(){
- var p=profile(),name=val('coName')||p.name,phone=val('coPhone')||p.phone,addr=val('coAddr')||p.addr;
+ if(V.lastOrder&&Date.now()-V.lastOrder<1500){toast('Your order is already being placed');return}
+ var p=profile(),name=val('coName')||p.name||'',phone=val('coPhone')||p.phone||'',addr=val('coAddr')||p.addr||'',note=val('coNote')||'';
  var invalidCart=cartError();if(invalidCart){toast(invalidCart);return}
  if(!name){toast('Please add your name');return}
- if(!/^01\d{9}$/.test(phone.replace(/\s/g,''))){toast('Enter a valid 11-digit mobile number');return}
+ if(!/^01\d{9}$/.test(phone.replace(/[\s-]/g,''))){toast('Enter a valid 11-digit mobile number');return}
  if(V.mode==='delivery'&&!addr){toast('Please add a delivery address');return}
  var c=calcCart(),sids=Object.keys(c.g),discountLeft=c.v&&!c.v.ship?c.disc:0,planned=[],placed=[];
  if(!sids.length){toast('Your cart is empty');return}
@@ -1116,7 +1296,7 @@ function placeOrder(){
   var fee=V.mode==='delivery'?(sub>=1500?0:num(sh.fee)):0,d=c.v&&c.v.ship?fee:Math.min(discountLeft,sub+fee);
   if(c.v&&!c.v.ship)discountLeft-=d;
   var total=Math.max(0,sub+fee-d);
-  var o={id:newId('KP-'),cust:ME.uid,shop:sid,name:name,phone:phone,addr:V.mode==='delivery'?addr:'',mode:V.mode,pay:V.pay,lines:lines,sub:sub,fee:fee,disc:d,total:total,st:'New',ts:Date.now(),note:'',inv:'KP-'+(1000+Math.floor(Math.random()*9000)),reserved:true};
+   var o={id:newId('KP-'),cust:ME.uid,shop:sid,name:name,phone:phone,addr:V.mode==='delivery'?addr:'',mode:V.mode,pay:V.pay,lines:lines,sub:sub,fee:fee,disc:d,total:total,st:'New',ts:Date.now(),note:note,inv:'KP-'+(1000+Math.floor(Math.random()*9000)),reserved:true};
   planned.push(o)});
  if(!planned.length){toast('Could not place the order');return}
  p.name=name;p.phone=phone;if(V.mode==='delivery')p.addr=addr;S.profiles[ME.uid]=p;
@@ -1124,7 +1304,7 @@ function placeOrder(){
   o.lines.forEach(function(line){var it=itemOf(o.shop,line.k);it.stock=Math.max(0,Math.floor(num(it.stock))-line.q)});
   S.orders.push(o);placed.push(o.id);
  });
- S.cart=[];persist();V.tab='orders';V.ordersTab='active';V.sheet=null;render();toast('Order placed · '+placed.join(', '));
+ V.lastOrder=Date.now();S.cart=[];V.co=null;persist();V.tab='orders';V.ordersTab='active';V.sheet=null;render();toast('Order placed · '+placed.join(', '));
 }
 function cancelOrder(id){
  var cancelled=false;
@@ -1166,15 +1346,23 @@ function claimVoucher(id){
  var uid=ME.uid;S.vouchers[uid]=S.vouchers[uid]||[];
  if(S.vouchers[uid].indexOf(id)<0)S.vouchers[uid].push(id);persist();renderSheet();render(true);toast('Voucher '+id+' claimed');
 }
+function copyVoucher(id){
+ function fallback(){var ta=document.createElement('textarea');ta.value=id;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Code '+id+' copied')}catch(e){toast('Code: '+id)}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(id).then(function(){toast('Code '+id+' copied')},fallback);else fallback();
+}
 function addInventory(){
  var k=val('addSel');if(!k){toast('Nothing to add');return}
  var sh=bizShop();var p=prodStatic(k);sh.items[k]={price:Math.round(p.mrp*0.98/5)*5,stock:8};persist();render(true);toast('Item added to your shop');
 }
 function bulkAdd(){
- var sh=bizShop(),n=0;P.forEach(function(p){if(sh.items[p.k])return;sh.items[p.k]={price:Math.round(p.mrp*0.98/5)*5,stock:6};n++});persist();render(true);toast(n+' products added');
+ var sh=bizShop(),n=0;P.forEach(function(p){if(sh.items[p.k])return;sh.items[p.k]={price:Math.round(p.mrp*0.98/5)*5,stock:6};n++});persist();render(true);toast(n?n+' products added':'All products are already listed');
+}
+function delInventory(k){
+ var sh=bizShop();if(!sh.items||!sh.items[k]){toast('Item not found');return}
+ delete sh.items[k];persist();render(true);toast('Item removed from inventory');
 }
 function saveShop(){
- var sh=bizShop();sh.fee=num(val('bizFee'));sh.eta=num(val('bizEta'))||20;sh.area=val('bizArea')||sh.area;persist();render(true);toast('Shop settings saved');
+ var sh=bizShop();sh.fee=Math.max(0,num(val('bizFee')));sh.eta=Math.max(5,num(val('bizEta'))||20);sh.area=val('bizArea')||sh.area;persist();render(true);toast('Shop settings saved');
 }
 function addService(){
  var n=val('newSvcName'),pr=num(val('newSvcPrice'));if(!n||!pr){toast('Enter a service name and price');return}
@@ -1184,18 +1372,24 @@ function savePro(){
  var pro=bizPro();pro.name=val('proName')||pro.name;pro.trade=val('proTrade')||pro.trade;pro.phone=val('proPhone')||pro.phone;pro.area=val('proArea')||pro.area;pro.about=val('proAbout')||pro.about;persist();render(true);toast('Provider profile saved');
 }
 function confirmBooking(){
- var b=V.bk||{},name=val('bkName')||b.name,phone=val('bkPhone')||b.phone,addr=val('bkAddr')||b.addr;
+ if(V.lastBook&&Date.now()-V.lastBook<1500){toast('Your booking is already being placed');return}
+ var b=V.bk||{},name=val('bkName')||b.name||'',phone=val('bkPhone')||b.phone||'',addr=val('bkAddr')||b.addr||'';
  if(!name){toast('Please add your name');return}
- if(!/^01\d{9}$/.test(phone.replace(/\s/g,''))){toast('Enter a valid 11-digit mobile number');return}
+ if(!/^01\d{9}$/.test(phone.replace(/[\s-]/g,''))){toast('Enter a valid 11-digit mobile number');return}
  if(!addr){toast('Please add an address');return}
  var pr=S.pros[b.r]||PROS[0],svc=pr.svc[b.i||0]||pr.svc[0];
+ if(!svc){toast('This provider has no services available');return}
  var bk={id:'KP-BK-'+Math.floor(100+Math.random()*900),cust:ME.uid,pro:pr.id,name:name,phone:phone,addr:addr,svc:svc.n,fee:svc.price,day:b.day||'Tomorrow',slot:b.slot||'3–5 PM',when:(b.day||'Tomorrow')+' · '+(b.slot||'3–5 PM'),note:val('bkNote')||'',parts:[],st:'Requested',ts:Date.now()};
- S.bookings.push(bk);var p=profile();p.name=name;p.phone=phone;p.addr=addr;S.profiles[ME.uid]=p;persist();V.sheet=null;V.tab='orders';V.ordersTab='active';render();toast('Booking requested · '+bk.id);
+ V.lastBook=Date.now();S.bookings.push(bk);var p=profile();p.name=name;p.phone=phone;p.addr=addr;S.profiles[ME.uid]=p;persist();V.sheet=null;V.tab='orders';V.ordersTab='active';render();toast('Booking requested · '+bk.id);
 }
 function heroGo(i){
  V.heroi=(i+HERO.length)%HERO.length;
  var slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dots button');
- for(var x=0;x<slides.length;x++)slides[x].classList.toggle('on',x===V.heroi);
+ for(var x=0;x<slides.length;x++){
+  var on=x===V.heroi;slides[x].classList.toggle('on',on);
+  if(on){slides[x].removeAttribute('inert');slides[x].removeAttribute('aria-hidden')}
+  else{slides[x].setAttribute('inert','');slides[x].setAttribute('aria-hidden','true')}
+ }
  for(var y=0;y<dots.length;y++){dots[y].classList.toggle('on',y===V.heroi);dots[y].setAttribute('aria-pressed',y===V.heroi?'true':'false')}
 }
 function demoRole(r){
@@ -1203,7 +1397,7 @@ function demoRole(r){
  V.sheet=null;V.tab=r==='customer'?'home':'biz';render();toast(r==='shop'?'Shop demo: manage orders and stock':r==='provider'?'Provider demo: manage bookings and services':'Back to customer view');
 }
 function resetDemo(){
- try{localStorage.removeItem(LS);localStorage.removeItem('koipai.uid');localStorage.removeItem('koipai.theme');localStorage.removeItem('koipai.lang');localStorage.removeItem('koipai.demoRole');localStorage.removeItem('koipai.view');sessionStorage.clear()}catch(e){}
+ try{localStorage.removeItem(LS);localStorage.removeItem('koipai.v4');localStorage.removeItem('koipai.uid');localStorage.removeItem('koipai.theme');localStorage.removeItem('koipai.lang');localStorage.removeItem('koipai.demoRole');localStorage.removeItem('koipai.view');localStorage.removeItem('koipai.compare');localStorage.removeItem('koipai.recent');localStorage.removeItem('koipai.searches');localStorage.removeItem('koipai.demoHidden');sessionStorage.clear()}catch(e){}
  location.reload();
 }
 function handleAction(a,el){
@@ -1213,6 +1407,10 @@ function handleAction(a,el){
  if(a==='cat'){V.cat=v;V.tab='shop';render();return}
  if(a==='catx'){V.cat=v;V.tab='shop';V.shopFocus=null;render();return}
  if(a==='searchgo'){searchGo();return}
+ if(a==='searchq'){V.q=v||'';V.cat='All';V.shopFocus=null;V.tab='shop';logSearch(V.q);render();return}
+ if(a==='resetfilters'){V.q='';V.cat='All';V.band='all';V.stockOnly=false;V.openOnly=false;V.sort='popular';V.shopFocus=null;render();return}
+ if(a==='compare'){toggleCompare(k);return}
+ if(a==='clearcompare'){clearCompare();return}
  if(a==='product'){openSheet({type:'product',k:k});return}
  if(a==='shop'){openSheet({type:'shop',id:v});return}
  if(a==='shopcat'){var sh=S.shops[v];V.shopFocus=v;V.cat='All';V.q='';V.tab='shop';V.sheet=null;render();return}
@@ -1224,7 +1422,7 @@ function handleAction(a,el){
  if(a==='qty'){var d=parseInt(v,10),it=S.cart.filter(function(c){return c.k===k&&c.s===sid})[0];if(!it)return;var stock=(itemOf(sid,k)||{}).stock||0;it.q+=d;if(it.q<1)S.cart=S.cart.filter(function(c){return !(c.k===k&&c.s===sid)});else if(it.q>stock){it.q=stock;toast('Only '+stock+' in stock')}persist();updateChrome();render(true);return}
  if(a==='mode'){V.mode=v;render(true);return}
  if(a==='pay'){V.pay=v;render(true);return}
- if(a==='applypromo'){var code=(val('promoIn')||'').toUpperCase(),vc=VOUCHERS.filter(function(x){return x.id===code})[0];if(!vc){toast('That promo code is not valid');return}var uid=ME.uid;S.vouchers[uid]=S.vouchers[uid]||[];if(S.vouchers[uid].indexOf(vc.id)<0)S.vouchers[uid].push(vc.id);persist();render(true);toast(vc.id+' applied');return}
+ if(a==='applypromo'){var code=(val('promoIn')||'').toUpperCase(),vc=VOUCHERS.filter(function(x){return x.id===code})[0];if(!vc){toast('That promo code is not valid');return}var uid=ME.uid;S.vouchers[uid]=S.vouchers[uid]||[];if(S.vouchers[uid].indexOf(vc.id)<0)S.vouchers[uid].push(vc.id);persist();var cc=calcCart(),gross=cc.sub+cc.fee,applied=cc.v&&cc.v.id===vc.id;render(true);if(gross<vc.min){toast('Saved. Add '+money(vc.min-gross)+' more to use '+vc.id);return}if(applied){toast(vc.id+' applied');return}if(vc.ship&&!cc.fee){toast(vc.id+' saved. Delivery is already free');return}toast(vc.id+' saved. Another voucher already gives more off');return}
  if(a==='placeorder'){placeOrder();return}
  if(a==='orderstab'){V.ordersTab=v;render(true);return}
  if(a==='cancelorder'){cancelOrder(id);return}
@@ -1242,15 +1440,17 @@ function handleAction(a,el){
  if(a==='defaddr'){defAddress(parseInt(i,10));return}
  if(a==='addinv'){addInventory();return}
  if(a==='bulkadd'){bulkAdd();return}
+ if(a==='delinv'){delInventory(k);return}
+ if(a==='copyv'){copyVoucher(id);return}
  if(a==='shopsave'){saveShop();return}
  if(a==='addsvc'){addService();return}
  if(a==='prosave'){savePro();return}
- if(a==='delsvc'){var pro=bizPro();pro.svc.splice(parseInt(i,10),1);persist();render(true);toast('Service removed');return}
+ if(a==='delsvc'){var pro=bizPro(),di=parseInt(i,10);if(!pro.svc[di]){toast('Service not found');return}if(pro.svc.length<=1){toast('Keep at least one service listed');return}pro.svc.splice(di,1);persist();render(true);toast('Service removed');return}
  if(a==='theme'){applyTheme(v||(THEME==='light'?'dark':THEME==='dark'?'forest':THEME==='forest'?'midnight':'light'));render(true);return}
  if(a==='lang'){setLang(v||(LANG==='en'?'bn':'en'));return}
  if(a==='notifications'){openSheet({type:'notifications'});return}
  if(a==='hero'){heroGo(parseInt(v,10));return}
- if(a==='dismissdemo'){try{sessionStorage.setItem('koipai.demoHidden','1')}catch(e){}var dn=$('demoNote');if(dn)dn.classList.add('hide');return}
+ if(a==='dismissdemo'){try{sessionStorage.setItem('koipai.demoHidden','1');localStorage.setItem('koipai.demoHidden','1')}catch(e){}var dn=$('demoNote');if(dn)dn.classList.add('hide');return}
  if(a==='resetdemo'){if(confirm('Reset all demo data in this browser?'))resetDemo();return}
  if(a==='svcpick'){V.bk.i=parseInt(i,10);renderSheet();return}
  if(a==='day'){V.bk.day=v;renderSheet();return}
@@ -1260,11 +1460,21 @@ function handleAction(a,el){
 }
 function bind(){
  document.body.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el)return;handleAction(el.getAttribute('data-a'),el)});
+ document.body.addEventListener('input',function(e){
+  var id=e.target.id,v=e.target.value;
+  if(id==='coName'||id==='coPhone'||id==='coAddr'||id==='coNote'){V.co=V.co||{};V.co[id]=v;return}
+  if(id==='bkName'){V.bk=V.bk||{};V.bk.name=v;return}
+  if(id==='bkPhone'){V.bk=V.bk||{};V.bk.phone=v;return}
+  if(id==='bkAddr'){V.bk=V.bk||{};V.bk.addr=v;return}
+  if(id==='bkNote'){V.bk=V.bk||{};V.bk.note=v;return}
+ });
  document.body.addEventListener('change',function(e){
   var el=e.target,id=el.id;
+  if(id==='sortSel'||id==='bandSel'||id==='stockChk'||id==='openChk'){var tq=val('q');if(tq!==V.q)V.q=tq}
   if(id==='sortSel'){V.sort=el.value;render(true);return}
   if(id==='bandSel'){V.band=el.value;render(true);return}
-  if(id==='stockChk'){V.stockOnly=el.checked;render(true);return}
+   if(id==='stockChk'){V.stockOnly=el.checked;render(true);return}
+   if(id==='openChk'){V.openOnly=el.checked;render(true);return}
   if(id==='demoRole'){demoRole(el.value);return}
   var a=el.getAttribute('data-a'),k=el.getAttribute('data-k');
   if(a==='price'){var sh=bizShop();if(sh.items[k])sh.items[k].price=Math.max(1,num(el.value));persist();toast('Price updated');return}
@@ -1292,7 +1502,11 @@ function init(){
  document.documentElement.lang=LANG==='bn'?'bn':'en';
  try{var _dr=sessionStorage.getItem('koipai.demoRole')||localStorage.getItem('koipai.demoRole');if(!_dr){sessionStorage.setItem('koipai.demoRole','customer');localStorage.setItem('koipai.demoRole','customer')}}catch(e){}
  applyTheme(THEME);loadState();loadView();
- try{if(sessionStorage.getItem('koipai.demoHidden')){var dn=$('demoNote');if(dn)dn.classList.add('hide')}}catch(e){}
+ if(role()!=='customer')V.tab='biz';
+ V.compare=loadList('koipai.compare',4).filter(function(k){return P.some(function(p){return p.k===k})});
+ V.recent=loadList('koipai.recent',8).filter(function(k){return P.some(function(p){return p.k===k})});
+ V.searches=loadList('koipai.searches',6);
+ try{if(sessionStorage.getItem('koipai.demoHidden')||localStorage.getItem('koipai.demoHidden')){var dn=$('demoNote');if(dn)dn.classList.add('hide')}}catch(e){}
  bind();render();
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!document.hidden&&V.tab==='home'&&!V.sheet)heroGo(V.heroi+1)},5200);
 }
